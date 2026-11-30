@@ -2,9 +2,10 @@
 /**
  * Home page hero (overrides Starlight's `Hero`, which only renders on pages with `hero`
  * frontmatter). Copy and actions come from frontmatter; the preview is a terminal walkthrough
- * from Anystack purchase to a themed panel.
+ * from Privato purchase to a themed panel.
  */
 import { LinkButton } from '@astrojs/starlight/components';
+import { privato } from '../plugins.mjs';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero || {};
@@ -47,20 +48,20 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
         </div>
         <div class="sb-term__viewport">
           <div class="sb-term__slide is-active" data-slide data-label="Buy">
-            <p style="--i: 0"><span class="sb-prompt">→</span> checkout.anystack.sh/filament-chrome</p>
-            <p class="sb-dim" style="--i: 1">Single Project · Unlimited Projects</p>
+            <p style="--i: 0"><span class="sb-prompt">→</span> privato.pub/packages/coolsam/filament-chrome</p>
+            <p class="sb-dim" style="--i: 1">Single Project · Unlimited Projects · Stripe checkout</p>
             <p class="sb-ok" style="--i: 2">✓ License key sent to you@example.com</p>
           </div>
           <div class="sb-term__slide" data-slide data-label="Repository">
             <p style="--i: 0">
-              <span class="sb-prompt">$</span> composer config repositories.filament-chrome composer
-              https://filament-chrome.composer.sh
+              <span class="sb-prompt">$</span> composer config repositories.savannabits composer
+              {privato.registryUrl}
             </p>
-            <p class="sb-ok" style="--i: 1">✓ composer.json → repositories.filament-chrome</p>
+            <p class="sb-ok" style="--i: 1">✓ composer.json → repositories.savannabits</p>
           </div>
           <div class="sb-term__slide" data-slide data-label="Authenticate">
             <p style="--i: 0">
-              <span class="sb-prompt">$</span> composer config http-basic.filament-chrome.composer.sh
+              <span class="sb-prompt">$</span> composer config --auth http-basic.{privato.host}
               <span class="sb-hi">you@example.com</span> <span class="sb-hi">YOUR-LICENSE-KEY</span>
             </p>
             <p class="sb-ok" style="--i: 1">✓ auth.json written</p>

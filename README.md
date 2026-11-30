@@ -46,7 +46,7 @@ Starlight `logo` still points at `src/assets/savannabits-banner.svg` (social / f
 
 ```
 astro.config.mjs            Starlight + almasix theme; sidebar from src/plugins.mjs
-src/plugins.mjs             Plugin registry (slug, name, package, description, Anystack URLs)
+src/plugins.mjs             Plugin registry (slug, name, package, description, Privato URLs)
 src/route-middleware.ts     Scopes sidebar + prev/next links to the current plugin
 src/components/SiteTitle.astro    Header wordmark + FILAMENT label
 src/components/HomeHero.astro     Home hero (Starlight `Hero` override) + install terminal
@@ -73,7 +73,7 @@ wrangler.toml               Cloudflare Workers Static Assets config (`dist/`)
      name: 'Filament Something',          // sidebar group label + home list title
      package: 'coolsam/filament-something',
      description: 'One-line summary for the home page.',
-     purchaseUrl: anystack('filament-something').checkoutUrl, // paid plugins
+     purchaseUrl: privato.packageUrl('coolsam/filament-something'), // paid plugins
      // repository: 'https://github.com/…', // free / public plugins only
      status: 'beta',                      // optional badge
      filament: 'v4 / v5',                 // optional badge

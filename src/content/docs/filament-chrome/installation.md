@@ -1,28 +1,29 @@
 ---
 title: Installation
-description: Buy Filament Chrome on Anystack, then install coolsam/filament-chrome from its private Composer repository.
+description: Buy Filament Chrome on Privato, then install coolsam/filament-chrome from the private Savannabits Composer registry.
 sidebar:
   order: 1
 ---
 
 :::note[Premium plugin]
-Filament Chrome is a paid plugin sold through [Anystack](https://anystack.sh). It is **not**
+Filament Chrome is a paid plugin sold through [Privato](https://privato.pub). It is **not**
 on public Packagist, and its GitHub repository is not an install source.
-[Buy a license](https://checkout.anystack.sh/filament-chrome) — Anystack emails you a
-**license key**, which is also listed in your [Anystack account](https://auth.anystack.sh).
-See [License](/filament-chrome/license/) for the tiers.
+[Buy a license](https://privato.pub/packages/coolsam/filament-chrome) — Privato emails you a
+**license key**, which is also listed in the
+[customer portal](https://savannabits.privato.pub/p). See
+[License](/filament-chrome/license/) for the tiers.
 :::
 
-<!-- TODO(anystack): confirm the product identifier once the product exists in the Anystack
-     dashboard; replace `filament-chrome` in checkout.anystack.sh / *.composer.sh if it differs. -->
-
+<!-- TODO(privato): confirm the team slug (`savannabits`) and the package page path once the
+     package exists in Privato; replace them here if they differ. -->
 
 ## 1. Add the private repository
 
-Every customer uses the same repository URL, `https://filament-chrome.composer.sh`:
+Every Savannabits plugin is served from the same registry,
+`https://savannabits.privato.pub/composer`:
 
 ```bash
-composer config repositories.filament-chrome composer https://filament-chrome.composer.sh
+composer config repositories.savannabits composer https://savannabits.privato.pub/composer
 ```
 
 This adds the repository to your app’s `composer.json`:
@@ -30,9 +31,9 @@ This adds the repository to your app’s `composer.json`:
 ```json
 {
   "repositories": {
-    "filament-chrome": {
+    "savannabits": {
       "type": "composer",
-      "url": "https://filament-chrome.composer.sh"
+      "url": "https://savannabits.privato.pub/composer"
     }
   }
 }
@@ -40,28 +41,20 @@ This adds the repository to your app’s `composer.json`:
 
 ## 2. Authenticate with your license key
 
-Anystack uses HTTP basic auth. The **username** is the email address you purchased with and
-the **password** is your **license key**:
+Privato uses HTTP basic auth on the registry host. The **username** is the email address you
+purchased with and the **password** is your **license key**:
 
 ```bash
-composer config http-basic.filament-chrome.composer.sh "you@example.com" "YOUR-LICENSE-KEY"
+composer config --auth http-basic.savannabits.privato.pub "you@example.com" "YOUR-LICENSE-KEY"
 ```
 
 This writes an `auth.json` next to your `composer.json`. Add `--global` to store the
 credentials in Composer’s home directory for every project on the machine instead.
 
-If your license requires an **activation** (Anystack calls it a *fingerprint* — usually your
-production domain), append it to the key with a colon:
-
-```bash
-composer config http-basic.filament-chrome.composer.sh "you@example.com" "YOUR-LICENSE-KEY:app.example.com"
-```
-
-Activate and revoke fingerprints yourself in your [Anystack account](https://auth.anystack.sh).
-
 :::danger[Never commit `auth.json`]
 Add `auth.json` to `.gitignore`. Your license key is a credential — sharing it breaks the
-license terms.
+license terms. If a key leaks, roll a new one from the
+[customer portal](https://savannabits.privato.pub/p); the old key stops working immediately.
 :::
 
 ## 3. Require the package
@@ -112,7 +105,7 @@ Provide the same credentials without committing them through the `COMPOSER_AUTH`
 variable (a GitHub Actions secret, Laravel Cloud / Forge environment variable, etc.):
 
 ```bash
-export COMPOSER_AUTH='{"http-basic":{"filament-chrome.composer.sh":{"username":"you@example.com","password":"YOUR-LICENSE-KEY"}}}'
+export COMPOSER_AUTH='{"http-basic":{"savannabits.privato.pub":{"username":"you@example.com","password":"YOUR-LICENSE-KEY"}}}'
 composer install --no-dev --prefer-dist
 ```
 
@@ -126,10 +119,10 @@ In GitHub Actions, store the JSON as a secret and expose it to the install step:
 ```
 
 On Laravel Forge you can instead add the credentials under the server’s **Composer Package
-Authentication** settings for `filament-chrome.composer.sh`.
+Authentication** settings for `savannabits.privato.pub`.
 
 ## Renewals and updates
 
 Licenses include one year of updates. When it ends, Composer can still install every release
-published during that year, but not later ones. Renew from your
-[Anystack account](https://auth.anystack.sh) to receive new releases again.
+published during that year, but not later ones. Renew to receive new releases again; your
+licenses and receipts are in the [customer portal](https://savannabits.privato.pub/p).

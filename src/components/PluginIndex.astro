@@ -15,12 +15,12 @@ import { plugins } from '../plugins.mjs';
           <p class="sb-plugin-list__meta">
             <code>{plugin.package}</code>
             {plugin.filament && <span>Filament {plugin.filament}</span>}
-            {plugin.purchaseUrl && <span>Available on Anystack</span>}
+            {plugin.purchaseUrl && <span>Available on Privato</span>}
           </p>
         </div>
         <div class="sb-plugin-list__links">
           <a href={`/${plugin.slug}/`}>Docs →</a>
-          {plugin.purchaseUrl && <a href={plugin.purchaseUrl}>Buy on Anystack</a>}
+          {plugin.purchaseUrl && <a href={plugin.purchaseUrl}>Buy on Privato</a>}
           {plugin.repository && <a href={plugin.repository}>Repository</a>}
         </div>
       </li>

@@ -6,16 +6,16 @@ sidebar:
 ---
 
 The authoritative changelog is `CHANGELOG.md`, shipped inside the package. Releases are
-published to the Anystack Composer repository; there is no tagged release yet.
+published to the private Composer registry on Privato; there is no tagged release yet.
 
 ## Unreleased
 
 ### Changed — licensing
 
 - Filament Chrome is now a paid, commercial plugin (Single Project / Unlimited Projects
-  tiers), sold through [Anystack](https://checkout.anystack.sh/filament-chrome) and installed
-  from the private Composer repository `filament-chrome.composer.sh` with your purchase email
-  and license key. See [Installation](/filament-chrome/installation/) and
+  tiers), sold through [Privato](https://privato.pub/packages/coolsam/filament-chrome) and
+  installed from the private Composer registry `savannabits.privato.pub` with your purchase
+  email and license key. See [Installation](/filament-chrome/installation/) and
   [License](/filament-chrome/license/).
 
 ### Added

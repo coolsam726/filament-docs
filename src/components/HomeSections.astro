@@ -1,10 +1,9 @@
 ---
-import { anystack, plugins } from '../plugins.mjs';
+import { plugins, privato } from '../plugins.mjs';
 import PluginIndex from './PluginIndex.astro';
 import ThemePreview from './ThemePreview.astro';
 
 const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
-const chromeAnystack = anystack('filament-chrome');
 ---
 
 <div class="sb-home not-content">
@@ -29,7 +28,7 @@ const chromeAnystack = anystack('filament-chrome');
       <h2 id="plugins-heading" data-reveal-child style="--i: 0">The plugins.</h2>
       <p class="sb-lead" data-reveal-child style="--i: 1">
         Premium Filament plugins, each with its own documentation section here and licensing
-        through Anystack.
+        through Privato.
       </p>
       <PluginIndex />
     </div>
@@ -39,17 +38,17 @@ const chromeAnystack = anystack('filament-chrome');
     <div class="sb-wrap">
       <h2 id="start-heading" data-reveal-child style="--i: 0">From license to themed panel.</h2>
       <p class="sb-lead" data-reveal-child style="--i: 1">
-        Anystack hosts the checkout and a private Composer repository; your license key is the
-        password.
+        Privato hosts the checkout and a private Composer registry for every Savannabits plugin;
+        your license key is the password.
       </p>
       <ol class="sb-steps">
         <li data-reveal-child style="--i: 2">
           <strong>Buy a license</strong>
-          <code>{chromeAnystack.checkoutUrl.replace('https://', '')}</code>
+          <code>{chrome?.purchaseUrl?.replace('https://', '')}</code>
         </li>
         <li data-reveal-child style="--i: 3">
-          <strong>Add the repository and key</strong>
-          <code>composer config http-basic.{chromeAnystack.composerHost} you@example.com YOUR-LICENSE-KEY</code>
+          <strong>Add the registry and key</strong>
+          <code>composer config --auth http-basic.{privato.host} you@example.com YOUR-LICENSE-KEY</code>
         </li>
         <li data-reveal-child style="--i: 4">
           <strong>Require and register</strong>
@@ -81,9 +80,9 @@ const chromeAnystack = anystack('filament-chrome');
           <a href="/filament-chrome/license/">License terms →</a>
         </article>
         <article data-reveal-child style="--i: 4">
-          <h3>Your Anystack account</h3>
-          <p>License keys, invoices, activations and renewals for everything you bought.</p>
-          <a href="https://auth.anystack.sh">Sign in to Anystack →</a>
+          <h3>Customer portal</h3>
+          <p>License keys, receipts, releases and key rotation — sign in with a magic link.</p>
+          <a href={privato.portalUrl}>Open the customer portal →</a>
         </article>
         <article data-reveal-child style="--i: 5">
           <h3>Support</h3>
@@ -99,7 +98,7 @@ const chromeAnystack = anystack('filament-chrome');
       <h2 id="cta-heading">Make your next Filament panel yours.</h2>
       <p>Pick a license, add the repository, and ship a panel that looks like your product.</p>
       <div class="sb-cta-row">
-        <a class="sb-button sb-button--light" href={chromeAnystack.checkoutUrl}>Buy on Anystack</a>
+        <a class="sb-button sb-button--light" href={chrome?.purchaseUrl}>Buy on Privato</a>
         <a class="sb-button sb-button--on-dark" href="/filament-chrome/">Read the docs</a>
       </div>
     </div>

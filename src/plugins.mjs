@@ -13,23 +13,26 @@
  * @property {string} description One-line summary shown on the home page.
  * @property {string[]} [highlights] Short feature bullets for the home page card.
  * @property {string} [repository] Public repository URL (omit for private packages).
- * @property {string} [purchaseUrl] Anystack checkout URL for paid plugins.
+ * @property {string} [purchaseUrl] Privato package page (pricing + Stripe checkout) for paid plugins.
  * @property {string} [status]    Optional badge text (e.g. `beta`).
  * @property {string} [filament]  Supported Filament versions.
  */
 
 /**
- * Anystack checkout and Composer repository host for a product identifier.
+ * Savannabits' Privato registry. One team registry serves every paid plugin.
  *
- * TODO(anystack): confirm each product identifier once the product exists in the Anystack
- * dashboard — it is permanent and drives both URLs.
- *
- * @param {string} identifier Anystack product identifier.
+ * TODO(privato): confirm the team slug once the Privato account exists — it drives the
+ * registry host and customer portal URL.
  */
-export const anystack = (identifier) => ({
-  checkoutUrl: `https://checkout.anystack.sh/${identifier}`,
-  composerHost: `${identifier}.composer.sh`,
-});
+const privatoTeam = 'savannabits';
+
+export const privato = {
+  host: `${privatoTeam}.privato.pub`,
+  registryUrl: `https://${privatoTeam}.privato.pub/composer`,
+  portalUrl: `https://${privatoTeam}.privato.pub/p`,
+  /** @param {string} composerName e.g. `coolsam/filament-chrome` */
+  packageUrl: (composerName) => `https://privato.pub/packages/${composerName}`,
+};
 
 /** @type {DocumentedPlugin[]} */
 export const plugins = [
@@ -44,7 +47,7 @@ export const plugins = [
       'Side, Top, App and App Inverse navigation',
       'Optional per-user theme switcher',
     ],
-    purchaseUrl: anystack('filament-chrome').checkoutUrl,
+    purchaseUrl: privato.packageUrl('coolsam/filament-chrome'),
     status: 'premium',
     filament: 'v4 / v5',
   },

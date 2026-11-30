@@ -1,15 +1,16 @@
 ---
 title: License
-description: Filament Chrome license tiers on Anystack and the commercial terms in brief.
+description: Filament Chrome license tiers on Privato and the commercial terms in brief.
 sidebar:
   order: 10
 ---
 
 Filament Chrome is **commercial software** © Sam Maosa (Savannabits). It is licensed, not
 sold, under the Filament Chrome Commercial License shipped with the package (`LICENSE.md`).
-Licenses are sold, invoiced and delivered through [Anystack](https://anystack.sh).
+Licenses are issued and delivered through [Privato](https://privato.pub); payments are
+processed by Stripe.
 
-<a class="sb-buy-link" href="https://checkout.anystack.sh/filament-chrome">Buy Filament Chrome on Anystack →</a>
+<a class="sb-buy-link" href="https://privato.pub/packages/coolsam/filament-chrome">Buy Filament Chrome on Privato →</a>
 
 ## Tiers
 
@@ -18,15 +19,15 @@ Licenses are sold, invoiced and delivered through [Anystack](https://anystack.sh
 | **Single Project** | 1 (one app with one production domain and its subdomains) | 1 year |
 | **Unlimited Projects** | Unlimited projects you own or operate, or build for clients | 1 year |
 
-Prices are shown at [checkout](https://checkout.anystack.sh/filament-chrome).
+Prices are shown on the [package page](https://privato.pub/packages/coolsam/filament-chrome).
 
 ## Your license key
 
-After checkout Anystack emails you a license key. Together with your purchase email it
-authenticates Composer against `filament-chrome.composer.sh` — see
-[Installation](/filament-chrome/installation/). Sign in to your
-[Anystack account](https://auth.anystack.sh) to view the key, download invoices, manage
-activations and renew.
+After checkout Privato emails you a license key. Together with your purchase email it
+authenticates Composer against `savannabits.privato.pub` — see
+[Installation](/filament-chrome/installation/). Sign in to the
+[customer portal](https://savannabits.privato.pub/p) with that email (you get a magic link,
+no password) to see your licenses and receipts, copy the install commands, or roll a new key.
 
 ## In short
 
@@ -40,7 +41,7 @@ activations and renew.
   license key or `auth.json`, or build a competing theme / chrome product from it.
 - Committing the package inside a **private** repository of a licensed project (for example
   `vendor/` or compiled assets) is fine.
-- Payments, taxes and refunds are handled by Anystack; a refunded purchase ends its license.
+- A refunded or charged-back purchase ends its license.
 
 This summary is not a substitute for the license text, which governs.
 
