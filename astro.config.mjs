@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import almasixTheme from '@almasix/starlight-theme';
 import { plugins } from './src/plugins.mjs';
 
 export default defineConfig({
@@ -14,13 +15,23 @@ export default defineConfig({
       title: 'Savannabits Filament',
       description: 'Documentation for Filament plugins by Savannabits (coolsam).',
       logo: {
-        src: './src/assets/logo.svg',
-        replacesTitle: false,
+        light: './src/assets/almasix-banner-light.svg',
+        dark: './src/assets/almasix-banner-dark.svg',
+        alt: 'Almasix',
+        replacesTitle: true,
       },
       favicon: '/favicon.svg',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/coolsam726' },
       ],
+      plugins: [
+        almasixTheme({
+          github: 'coolsam726/filament-docs',
+          product: 'Filament',
+          hubUrl: 'https://almasix.com',
+        }),
+      ],
+      // Site-specific CSS only — theme CSS is injected by @almasix/starlight-theme.
       customCss: ['./src/styles/savannabits.css'],
       editLink: {
         baseUrl: 'https://github.com/coolsam726/filament-docs/edit/main/',

@@ -8,12 +8,14 @@ Central documentation site for the Filament plugins by Savannabits / coolsam, se
 | `/` | Plugin index |
 | `/filament-chrome/` | [`coolsam/filament-chrome`](https://github.com/coolsam726/filament-chrome) |
 
-Built with [Astro Starlight](https://starlight.astro.build) as a fully static site, deployed to
-Cloudflare Pages.
+Built with [Astro Starlight](https://starlight.astro.build) and
+[`@almasix/starlight-theme`](https://www.npmjs.com/package/@almasix/starlight-theme)
+as a fully static site, deployed to Cloudflare Pages.
 
 ## Local development
 
-Requires Node 22+ (see `.nvmrc`).
+Requires Node 22+ (see `.nvmrc`). The theme peers Starlight `^0.42`; this site uses
+`0.43`, so `.npmrc` sets `legacy-peer-deps=true` for installs.
 
 ```bash
 npm install
@@ -24,16 +26,31 @@ npm run deploy         # build + wrangler deploy (needs Cloudflare auth)
 npm run pages:preview  # serve ./dist with Wrangler Pages (headers/redirects)
 ```
 
+Optional: set `GITHUB_TOKEN` or `GH_TOKEN` in the environment (local or Cloudflare Builds)
+so the header GitHub chip can fetch stars / forks / latest release without anonymous rate
+limits.
+
+## Theme
+
+[`@almasix/starlight-theme`](https://www.npmjs.com/package/@almasix/starlight-theme) is
+registered under Starlight `plugins` in `astro.config.mjs`. It injects theme CSS and owns
+the `Header`, `PageFrame`, `Pagination`, `SiteTitle`, `ThemeSelect`, and `TwoColumnContent`
+slots — do not override those in this repo.
+
+Brand banners live at `public/almasix-banner-{light,dark}.svg` (served for the site title)
+and matching copies under `src/assets/` for Starlight’s `logo` config.
+
 ## Project layout
 
 ```
-astro.config.mjs            Starlight config; sidebar is generated from src/plugins.mjs
+astro.config.mjs            Starlight + almasix theme; sidebar from src/plugins.mjs
 src/plugins.mjs             Plugin registry (slug, name, package, description, repo)
 src/route-middleware.ts     Scopes sidebar + prev/next links to the current plugin
 src/components/PluginIndex.astro  Plugin cards on the home page
 src/content/docs/index.mdx  Home page (/)
 src/content/docs/<slug>/    One directory per plugin → /<slug>/...
-src/styles/savannabits.css  Savannabits colors
+src/styles/savannabits.css  Site-only styles (plugin index); theme owns palette
+public/almasix-banner-*.svg Almasix wordmarks for the themed site title
 public/_headers             Cloudflare Pages response headers (asset caching)
 public/_redirects           Cloudflare Pages redirects (short aliases)
 wrangler.toml               Cloudflare Workers Static Assets config (`dist/`)
