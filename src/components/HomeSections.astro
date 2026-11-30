@@ -13,16 +13,19 @@ import ThemePreview from './ThemePreview.astro';
     <div class="sb-wrap">
       <h2 id="plugins-heading" data-reveal-child style="--i: 0">The plugins.</h2>
       <p class="sb-lead" data-reveal-child style="--i: 1">
-        A growing catalog of FilamentPHP plugins from Savannabits — most will be open source;
-        premium tools ship when the problem warrants a commercial product. Every entry has docs on
-        this site.
+        A growing catalog of FilamentPHP plugins from Savannabits — most will be open source on
+        Packagist; premium tools install from the Privato Composer registry when the problem
+        warrants a commercial product. Every entry has docs on this site.
       </p>
 
       <div class="sb-catalog" data-reveal-child style="--i: 2">
         <section class="sb-catalog__group" id="premium" aria-labelledby="premium-heading">
           <div class="sb-catalog__head">
             <h3 id="premium-heading">Premium</h3>
-            <p>Licensed through Privato. Private Composer registry, updates, and support.</p>
+            <p>
+              Buy on Privato, then <code>composer require</code> from
+              <code>coolsam.privato.pub/composer</code> with your license key.
+            </p>
           </div>
           <PluginIndex plugins={premiumPlugins} />
         </section>
@@ -31,7 +34,8 @@ import ThemePreview from './ThemePreview.astro';
           <div class="sb-catalog__head">
             <h3 id="oss-heading">Open source</h3>
             <p>
-              Free on Packagist and GitHub. We’re big on OSS — more plugins will land here first.
+              Install from public Packagist — plain <code>composer require vendor/package</code>, no
+              private registry. We’re big on OSS; more plugins will land here first.
             </p>
           </div>
           <PluginIndex plugins={openSourcePlugins} />
@@ -145,7 +149,10 @@ import ThemePreview from './ThemePreview.astro';
         </article>
         <article data-reveal-child style="--i: 4">
           <h3>Customer portal</h3>
-          <p>License keys, receipts, releases and key rotation — magic-link sign-in.</p>
+          <p>
+            For premium licenses: keys, receipts, releases and key rotation — magic-link sign-in.
+            Open source plugins skip this and use Packagist.
+          </p>
           <a href={privato.portalUrl}>Open the customer portal →</a>
         </article>
         <article data-reveal-child style="--i: 5">

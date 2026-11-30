@@ -46,7 +46,7 @@ Starlight `logo` still points at `src/assets/savannabits-banner.svg` (social / f
 
 ```
 astro.config.mjs            Starlight + almasix theme; sidebar from src/plugins.mjs
-src/plugins.mjs             Plugin registry (slug, name, package, license, description, Privato URLs)
+src/plugins.mjs             Plugin registry (slug, name, package, license; Privato vs Packagist)
 src/route-middleware.ts     Scopes sidebar + prev/next links to the current plugin
 src/components/SiteTitle.astro    Header wordmark + FILAMENT label
 src/components/HomeHero.astro     Home hero (Starlight `Hero` override) + install terminal
@@ -63,21 +63,45 @@ public/_redirects           Cloudflare Pages redirects (short aliases)
 wrangler.toml               Cloudflare Workers Static Assets config (`dist/`)
 ```
 
+## Distribution channels
+
+Not every plugin uses Privato. Match `license` to the install channel:
+
+| `license` | Buy / source | Install |
+|-----------|--------------|---------|
+| `'premium'` | Privato checkout (`purchaseUrl`) | Private registry `coolsam.privato.pub/composer` + license key |
+| `'open-source'` | Packagist / GitHub (`package`, optional `packagistUrl` / `repository`) | Public Packagist: `composer require vendor/package` (no private registry) |
+
+The home hero walkthrough and catalog cards branch on `license`. Use `checkoutUrlFor()` /
+`packagistUrlFor()` helpers so OSS cards never get Privato buy links.
+
 ## Adding a plugin
 
 1. **Register it** in `src/plugins.mjs`:
 
    ```js
+   // Premium — Privato registry
    {
-     slug: 'filament-something',          // URL segment + content directory
-     name: 'Filament Something',          // sidebar group label + home list title
-     package: 'coolsam/filament-something',
-     license: 'premium',                  // or 'open-source' — drives badges + install walkthrough
+     slug: 'filament-something',
+     name: 'Filament Something',
+     package: 'coolsam/filament-something', // Composer name on Privato
+     license: 'premium',
      description: 'One-line summary for the home page.',
-     purchaseUrl: privato.checkoutUrl('filament-something'), // premium only (Privato package slug)
-     // repository: 'https://github.com/…', // open-source plugins
-     status: 'beta',                      // optional extra badge (not the license)
-     filament: 'v4 / v5',                 // optional badge
+     purchaseUrl: privato.checkoutUrl('filament-something'), // required for premium
+     filament: 'v4 / v5',
+   },
+
+   // Open source — public Packagist
+   {
+     slug: 'filament-other',
+     name: 'Filament Other',
+     package: 'coolsam/filament-other',     // Packagist / Composer name
+     license: 'open-source',
+     description: 'One-line summary for the home page.',
+     repository: 'https://github.com/coolsam726/filament-other',
+     // packagistUrl: 'https://packagist.org/packages/coolsam/filament-other', // optional
+     // never set purchaseUrl on OSS entries
+     filament: 'v4 / v5',
    },
    ```
 

@@ -15,8 +15,9 @@ on public Packagist, and its GitHub repository is not an install source.
 :::
 ## 1. Add the private repository
 
-Every Savannabits plugin is served from the same registry,
-`https://coolsam.privato.pub/composer`:
+Premium Savannabits plugins (including Filament Chrome) share the same Privato registry,
+`https://coolsam.privato.pub/composer`. Open source plugins are not on this registry — they
+install from public Packagist with a normal `composer require`.
 
 ```bash
 composer config repositories.coolsam composer https://coolsam.privato.pub/composer

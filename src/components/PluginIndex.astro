@@ -2,7 +2,14 @@
 /**
  * Plugin catalog rows. Pass `plugins` to scope (premium / open source); omit for the full list.
  */
-import { licenseLabel, plugins as allPlugins } from '../plugins.mjs';
+import {
+  checkoutUrlFor,
+  isOpenSource,
+  isPremium,
+  licenseLabel,
+  packagistUrlFor,
+  plugins as allPlugins,
+} from '../plugins.mjs';
 
 const { plugins = allPlugins } = Astro.props;
 ---
@@ -10,38 +17,42 @@ const { plugins = allPlugins } = Astro.props;
 {
   plugins.length > 0 ? (
     <ul class="sb-plugin-list">
-      {plugins.map((plugin, index) => (
-        <li data-reveal-child style={{ '--i': index + 2 }}>
-          <div class="sb-plugin-list__name">
-            <a href={`/${plugin.slug}/`}>{plugin.name}</a>
-            <span
-              class:list={[
-                'sb-plugin-list__badge',
-                plugin.license === 'premium' ? 'sb-plugin-list__badge--premium' : 'sb-plugin-list__badge--oss',
-              ]}
-            >
-              {licenseLabel(plugin)}
-            </span>
-            {plugin.status && <span class="sb-plugin-list__badge sb-plugin-list__badge--status">{plugin.status}</span>}
-          </div>
-          <div class="sb-plugin-list__role">
-            <p>{plugin.description}</p>
-            <p class="sb-plugin-list__meta">
-              <code>{plugin.package}</code>
-              {plugin.filament && <span>Filament {plugin.filament}</span>}
-              {plugin.license === 'premium' && plugin.purchaseUrl && <span>Licensed via Privato</span>}
-              {plugin.license === 'open-source' && <span>Packagist / GitHub</span>}
-            </p>
-          </div>
-          <div class="sb-plugin-list__links">
-            <a href={`/${plugin.slug}/`}>Docs →</a>
-            {plugin.license === 'premium' && plugin.purchaseUrl && (
-              <a href={plugin.purchaseUrl}>Buy on Privato</a>
-            )}
-            {plugin.repository && <a href={plugin.repository}>Repository</a>}
-          </div>
-        </li>
-      ))}
+      {plugins.map((plugin, index) => {
+        const checkoutUrl = checkoutUrlFor(plugin);
+        const packagistUrl = packagistUrlFor(plugin);
+
+        return (
+          <li data-reveal-child style={{ '--i': index + 2 }}>
+            <div class="sb-plugin-list__name">
+              <a href={`/${plugin.slug}/`}>{plugin.name}</a>
+              <span
+                class:list={[
+                  'sb-plugin-list__badge',
+                  isPremium(plugin) ? 'sb-plugin-list__badge--premium' : 'sb-plugin-list__badge--oss',
+                ]}
+              >
+                {licenseLabel(plugin)}
+              </span>
+              {plugin.status && <span class="sb-plugin-list__badge sb-plugin-list__badge--status">{plugin.status}</span>}
+            </div>
+            <div class="sb-plugin-list__role">
+              <p>{plugin.description}</p>
+              <p class="sb-plugin-list__meta">
+                <code>{plugin.package}</code>
+                {plugin.filament && <span>Filament {plugin.filament}</span>}
+                {isPremium(plugin) && <span>Privato Composer registry</span>}
+                {isOpenSource(plugin) && <span>Packagist / GitHub</span>}
+              </p>
+            </div>
+            <div class="sb-plugin-list__links">
+              <a href={`/${plugin.slug}/`}>Docs →</a>
+              {checkoutUrl && <a href={checkoutUrl}>Buy on Privato</a>}
+              {packagistUrl && <a href={packagistUrl}>Packagist</a>}
+              {plugin.repository && <a href={plugin.repository}>Repository</a>}
+            </div>
+          </li>
+        );
+      })}
     </ul>
   ) : (
     <p class="sb-plugin-empty" data-reveal-child style={{ '--i': 2 }}>

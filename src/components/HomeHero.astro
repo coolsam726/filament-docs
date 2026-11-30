@@ -5,7 +5,7 @@
  * walkthrough (Privato for premium, Packagist for open source).
  */
 import { LinkButton } from '@astrojs/starlight/components';
-import { isPremium, licenseLabel, plugins, privato } from '../plugins.mjs';
+import { isPremium, licenseLabel, packagistUrlFor, plugins, privato } from '../plugins.mjs';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero || {};
@@ -68,9 +68,11 @@ function premiumSlides(plugin) {
 
 /** @param {import('../plugins.mjs').DocumentedPlugin} plugin */
 function openSourceSlides(plugin) {
-  const repoHint = plugin.repository
-    ? plugin.repository.replace(/^https?:\/\//, '')
-    : 'packagist.org/packages/' + plugin.package;
+  const packagistPath = (packagistUrlFor(plugin) ?? `https://packagist.org/packages/${plugin.package}`).replace(
+    /^https?:\/\//,
+    '',
+  );
+  const sourceHint = plugin.repository ? plugin.repository.replace(/^https?:\/\//, '') : packagistPath;
 
   return [
     {
@@ -78,14 +80,15 @@ function openSourceSlides(plugin) {
       html: `
         <p style="--i: 0"><span class="sb-prompt">$</span> composer require ${plugin.package}</p>
         <p class="sb-ok" style="--i: 1">✓ ${plugin.package} installed from Packagist</p>
-        <p class="sb-dim" style="--i: 2"># no private registry · no license key</p>
+        <p class="sb-dim" style="--i: 2"># official Composer channel · no Privato · no license key</p>
       `,
     },
     {
       label: 'Source',
       html: `
-        <p style="--i: 0"><span class="sb-prompt">→</span> ${repoHint}</p>
-        <p class="sb-ok" style="--i: 1">✓ Open source · issues and PRs welcome</p>
+        <p style="--i: 0"><span class="sb-prompt">→</span> ${sourceHint}</p>
+        <p class="sb-dim" style="--i: 1"># ${packagistPath}</p>
+        <p class="sb-ok" style="--i: 2">✓ Open source · issues and PRs welcome</p>
       `,
     },
     {
@@ -101,7 +104,7 @@ function openSourceSlides(plugin) {
       html: `
         <p class="sb-dim" style="--i: 0"># wire it up in your PanelProvider</p>
         <p style="--i: 1"><span class="sb-prompt">→</span> /${plugin.slug}/</p>
-        <p class="sb-ok" style="--i: 2">✓ Open source install via Composer</p>
+        <p class="sb-ok" style="--i: 2">✓ Open source install via Packagist</p>
         <p class="sb-cursor" style="--i: 3" aria-hidden="true"></p>
       `,
     },
