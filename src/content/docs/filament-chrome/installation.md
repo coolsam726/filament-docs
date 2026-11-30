@@ -8,15 +8,11 @@ sidebar:
 :::note[Premium plugin]
 Filament Chrome is a paid plugin sold through [Privato](https://privato.pub). It is **not**
 on public Packagist, and its GitHub repository is not an install source.
-[Buy a license](https://privato.pub/packages/coolsam/filament-chrome) — Privato emails you a
+[Buy a license](https://savannabits.privato.pub/portal/filament-chrome/checkout) — Privato emails you a
 **license key**, which is also listed in the
-[customer portal](https://savannabits.privato.pub/p). See
+[customer portal](https://savannabits.privato.pub/portal). See
 [License](/filament-chrome/license/) for the tiers.
 :::
-
-<!-- TODO(privato): confirm the team slug (`savannabits`) and the package page path once the
-     package exists in Privato; replace them here if they differ. -->
-
 ## 1. Add the private repository
 
 Every Savannabits plugin is served from the same registry,
@@ -54,7 +50,7 @@ credentials in Composer’s home directory for every project on the machine inst
 :::danger[Never commit `auth.json`]
 Add `auth.json` to `.gitignore`. Your license key is a credential — sharing it breaks the
 license terms. If a key leaks, roll a new one from the
-[customer portal](https://savannabits.privato.pub/p); the old key stops working immediately.
+[customer portal](https://savannabits.privato.pub/portal); the old key stops working immediately.
 :::
 
 ## 3. Require the package
@@ -125,4 +121,4 @@ Authentication** settings for `savannabits.privato.pub`.
 
 Licenses include one year of updates. When it ends, Composer can still install every release
 published during that year, but not later ones. Renew to receive new releases again; your
-licenses and receipts are in the [customer portal](https://savannabits.privato.pub/p).
+licenses and receipts are in the [customer portal](https://savannabits.privato.pub/portal).

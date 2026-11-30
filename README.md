@@ -73,7 +73,7 @@ wrangler.toml               Cloudflare Workers Static Assets config (`dist/`)
      name: 'Filament Something',          // sidebar group label + home list title
      package: 'coolsam/filament-something',
      description: 'One-line summary for the home page.',
-     purchaseUrl: privato.packageUrl('coolsam/filament-something'), // paid plugins
+     purchaseUrl: privato.checkoutUrl('filament-something'), // paid plugins (Privato package slug)
      // repository: 'https://github.com/…', // free / public plugins only
      status: 'beta',                      // optional badge
      filament: 'v4 / v5',                 // optional badge

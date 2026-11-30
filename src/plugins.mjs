@@ -13,25 +13,23 @@
  * @property {string} description One-line summary shown on the home page.
  * @property {string[]} [highlights] Short feature bullets for the home page card.
  * @property {string} [repository] Public repository URL (omit for private packages).
- * @property {string} [purchaseUrl] Privato package page (pricing + Stripe checkout) for paid plugins.
+ * @property {string} [purchaseUrl] Privato checkout page (pricing + Stripe checkout) for paid plugins.
  * @property {string} [status]    Optional badge text (e.g. `beta`).
  * @property {string} [filament]  Supported Filament versions.
  */
 
 /**
- * Savannabits' Privato registry. One team registry serves every paid plugin.
- *
- * TODO(privato): confirm the team slug once the Privato account exists — it drives the
- * registry host and customer portal URL.
+ * Savannabits' Privato team. One team registry, customer portal and checkout host serve every
+ * paid plugin.
  */
 const privatoTeam = 'savannabits';
 
 export const privato = {
   host: `${privatoTeam}.privato.pub`,
   registryUrl: `https://${privatoTeam}.privato.pub/composer`,
-  portalUrl: `https://${privatoTeam}.privato.pub/p`,
-  /** @param {string} composerName e.g. `coolsam/filament-chrome` */
-  packageUrl: (composerName) => `https://privato.pub/packages/${composerName}`,
+  portalUrl: `https://${privatoTeam}.privato.pub/portal`,
+  /** @param {string} packageSlug Privato package slug, e.g. `filament-chrome` */
+  checkoutUrl: (packageSlug) => `https://${privatoTeam}.privato.pub/portal/${packageSlug}/checkout`,
 };
 
 /** @type {DocumentedPlugin[]} */
@@ -47,7 +45,7 @@ export const plugins = [
       'Side, Top, App and App Inverse navigation',
       'Optional per-user theme switcher',
     ],
-    purchaseUrl: privato.packageUrl('coolsam/filament-chrome'),
+    purchaseUrl: privato.checkoutUrl('filament-chrome'),
     status: 'premium',
     filament: 'v4 / v5',
   },
