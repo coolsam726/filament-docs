@@ -5,17 +5,18 @@ sidebar:
   order: 9
 ---
 
-The authoritative changelog lives in the package repository:
-[CHANGELOG.md](https://github.com/coolsam726/filament-chrome/blob/main/CHANGELOG.md).
-The package has no tagged release yet; everything below is on `main`.
+The authoritative changelog is `CHANGELOG.md`, shipped inside the package. Releases are
+published to the Anystack Composer repository; there is no tagged release yet.
 
 ## Unreleased
 
 ### Changed — licensing
 
 - Filament Chrome is now a paid, commercial plugin (Single Project / Unlimited Projects
-  tiers), installed from a private Composer repository with license-key auth. See
-  [Installation](/filament-chrome/installation/) and [License](/filament-chrome/license/).
+  tiers), sold through [Anystack](https://checkout.anystack.sh/filament-chrome) and installed
+  from the private Composer repository `filament-chrome.composer.sh` with your purchase email
+  and license key. See [Installation](/filament-chrome/installation/) and
+  [License](/filament-chrome/license/).
 
 ### Added
 
