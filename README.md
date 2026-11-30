@@ -20,7 +20,8 @@ npm install
 npm run dev        # http://localhost:4321
 npm run build      # static output in ./dist
 npm run preview    # serve ./dist with Astro
-npm run pages:preview  # serve ./dist with Wrangler (applies _headers / _redirects like Pages)
+npm run deploy         # build + wrangler deploy (needs Cloudflare auth)
+npm run pages:preview  # serve ./dist with Wrangler Pages (headers/redirects)
 ```
 
 ## Project layout
@@ -35,7 +36,7 @@ src/content/docs/<slug>/    One directory per plugin → /<slug>/...
 src/styles/savannabits.css  Savannabits colors
 public/_headers             Cloudflare Pages response headers (asset caching)
 public/_redirects           Cloudflare Pages redirects (short aliases)
-wrangler.toml               Cloudflare Pages project config
+wrangler.toml               Cloudflare Workers Static Assets config (`dist/`)
 ```
 
 ## Adding a plugin
@@ -79,34 +80,67 @@ the site uses `trailingSlash: 'always'`.
 Keep documented APIs in sync with the plugin's `main` branch — verify method names against
 the source rather than copying from memory.
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
 
-The site is static (`dist/`); every page is a real `index.html`, so nested plugin paths work
-without SPA fallbacks. Starlight emits `404.html`, which Pages serves for unknown paths.
+The site is fully static (`dist/`); every page is a real `index.html`, so nested plugin paths
+work without SPA fallbacks. Starlight emits `404.html` (served via
+`assets.not_found_handling = "404-page"` in `wrangler.toml`). `public/_headers` and
+`public/_redirects` are copied into `dist/` and applied by Cloudflare.
+
+### Why `npx wrangler deploy` was failing
+
+Cloudflare Git builds often set **Deploy command** to `npx wrangler deploy` (Workers).
+That command needs either a Worker `main` entry or an `[assets]` directory. A Pages-only
+`pages_build_output_dir` without `[assets]` triggers:
+
+> Missing entry-point to Worker script or to assets directory
+
+This repo uses **Workers Static Assets** (`[assets] directory = "./dist"`) so the default
+deploy command works. Do **not** point Deploy command at a bare `wrangler deploy` against a
+Pages-only config, and do **not** use `pages_build_output_dir` alone with that command.
 
 ### Option A — Git integration (recommended)
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**,
-   pick this repository.
-2. Build settings:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `24`
-3. Save and deploy. Pushes to `main` deploy production; other branches get preview URLs.
-4. Project → **Custom domains** → **Set up a custom domain** → `filament.savannabits.com`.
-   With `savannabits.com` on Cloudflare DNS, the CNAME is created for you; otherwise add a
-   `CNAME filament → <project>.pages.dev` record at your DNS provider.
+Use the settings that match how Cloudflare already builds this repo:
+
+| Setting | Value |
+|---------|--------|
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build output directory | `dist` (if the field is shown; Wrangler reads it from `wrangler.toml`) |
+| Environment variable | `NODE_VERSION` = `24` (or `22`+ per `.nvmrc`) |
+
+1. Cloudflare dashboard → **Workers & Pages** → open the project (or **Create** → connect
+   this GitHub repo).
+2. **Settings** → **Builds** (or build configuration): set the table above. If Deploy
+   command is empty, set it to `npx wrangler deploy`.
+3. Save and **Retry deployment** (or push to `main`). Preview URLs come from non-production
+   branches when enabled.
+4. **Custom domains** → `filament.savannabits.com`. With `savannabits.com` on Cloudflare DNS,
+   the record is created for you; otherwise add
+   `CNAME filament → <project>.workers.dev` / the hostname Cloudflare shows.
+
+#### Classic Cloudflare Pages (no Wrangler deploy step)
+
+If you prefer the older Pages flow (upload `dist/` after build, no deploy command):
+
+1. **Create** → **Pages** → **Connect to Git**.
+2. Framework preset: **Astro**
+3. Build command: `npm run build`
+4. Build output directory: `dist`
+5. Leave **Deploy command** empty / unset (do **not** use `npx wrangler deploy` here).
+6. Env: `NODE_VERSION` = `24`
+
+CLI for that project: `npm run pages:deploy` (`wrangler pages deploy ./dist`).
 
 ### Option B — Direct upload with Wrangler
 
 ```bash
 npx wrangler login
-npx wrangler pages project create savannabits-filament-docs --production-branch=main
-npm run pages:deploy
+npm run deploy          # build + wrangler deploy (Workers Static Assets)
+# or, for a classic Pages project:
+# npm run pages:deploy
 ```
-
-Then attach the custom domain as in step 4 above.
 
 No secrets are stored in this repository; Wrangler authenticates through `wrangler login`
 (or `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in CI).

@@ -13,6 +13,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "npm run build && wrangler deploy",
     "pages:preview": "npm run build && wrangler pages dev ./dist",
     "pages:deploy": "npm run build && wrangler pages deploy ./dist --project-name=savannabits-filament-docs",
     "astro": "astro"
