@@ -1,0 +1,20 @@
+---
+import { Badge, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { plugins } from '../plugins.mjs';
+---
+
+<CardGrid>
+  {
+    plugins.map((plugin) => (
+      <div class="plugin-card">
+        <LinkCard title={plugin.name} href={`/${plugin.slug}/`} description={plugin.description} />
+        <div class="plugin-meta">
+          <code>{plugin.package}</code>
+          {plugin.filament && <Badge text={`Filament ${plugin.filament}`} variant="note" />}
+          {plugin.status && <Badge text={plugin.status} variant="caution" />}
+          {plugin.repository && <a href={plugin.repository}>Repository</a>}
+        </div>
+      </div>
+    ))
+  }
+</CardGrid>

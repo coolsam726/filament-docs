@@ -1,0 +1,42 @@
+---
+title: Filament Chrome
+description: Make Filament’s chrome yours. Themes own the look; navigation modes own the layout.
+sidebar:
+  label: Overview
+  order: 0
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+**Make Filament’s chrome yours.** Themes own the look; navigation modes own the layout.
+
+Filament Chrome (`coolsam/filament-chrome`) customizes a Filament panel’s chrome. Themes
+control nearly every visual detail of the shell — sidebar, topbar, brand, content, auth
+screens, fonts and surfaces — while navigation modes add **App** and **App Inverse**
+layouts alongside Filament’s own side and top navigation.
+
+- **10 bundled themes**, from stock Filament to Neo Brutalist and Soft Neumorphic.
+- **4 navigation types**: Side, Top, App and App Inverse, plus Accordion / Static side nav.
+- **Brand colors** for light and dark mode with Filament’s own color pipeline.
+- **Optional theme switcher** so signed-in users can pick a theme, colors and layout.
+- **Coexists with Filament** — render hooks, tenant menu, global search, notifications and
+  the user menu stay where Filament puts them.
+
+Filament Chrome is a **premium plugin** — see [License](/filament-chrome/license/).
+
+## Requirements
+
+| Dependency | Supported |
+|------------|-----------|
+| PHP | 8.2 – 8.5 (Laravel 13 needs PHP 8.3+) |
+| Filament | v4 or v5 |
+| Laravel | 11, 12 or 13 (via Filament) |
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Installation" href="/filament-chrome/installation/" description="Install the package and register the plugin on a panel." />
+  <LinkCard title="Navigation" href="/filament-chrome/navigation/" description="Side, Top, App and App Inverse layouts, side-nav modes and treelines." />
+  <LinkCard title="Themes" href="/filament-chrome/themes/" description="The ten bundled themes and their layout defaults." />
+  <LinkCard title="Theme switcher" href="/filament-chrome/theme-switcher/" description="Let users pick a theme, colors and navigation from a slide-over." />
+</CardGrid>

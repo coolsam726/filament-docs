@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment / Cloudflare local state
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/

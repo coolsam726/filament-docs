@@ -1,0 +1,6 @@
+# Cloudflare Pages project for https://filament.savannabits.com
+# Custom domains are attached in the dashboard (Pages → project → Custom domains),
+# not in this file. No secrets belong here.
+name = "savannabits-filament-docs"
+compatibility_date = "2026-11-30"
+pages_build_output_dir = "./dist"

@@ -1,0 +1,28 @@
+{
+  "name": "savannabits-filament-docs",
+  "description": "Documentation for Savannabits / coolsam Filament plugins — filament.savannabits.com",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "pages:preview": "npm run build && wrangler pages dev ./dist",
+    "pages:deploy": "npm run build && wrangler pages deploy ./dist --project-name=savannabits-filament-docs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

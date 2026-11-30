@@ -1,0 +1,4 @@
+# Short aliases. Plugin roots (/filament-chrome → /filament-chrome/) are handled
+# automatically by Pages' trailing-slash normalisation.
+/chrome   /filament-chrome/   301
+/chrome/* /filament-chrome/:splat 301
