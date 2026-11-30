@@ -8,18 +8,18 @@ sidebar:
 :::note[Premium plugin]
 Filament Chrome is a paid plugin sold through [Privato](https://privato.pub). It is **not**
 on public Packagist, and its GitHub repository is not an install source.
-[Buy a license](https://savannabits.privato.pub/portal/filament-chrome/checkout) — Privato emails you a
+[Buy a license](https://coolsam.privato.pub/portal/filament-chrome/checkout) — Privato emails you a
 **license key**, which is also listed in the
-[customer portal](https://savannabits.privato.pub/portal). See
+[customer portal](https://coolsam.privato.pub/portal). See
 [License](/filament-chrome/license/) for the tiers.
 :::
 ## 1. Add the private repository
 
 Every Savannabits plugin is served from the same registry,
-`https://savannabits.privato.pub/composer`:
+`https://coolsam.privato.pub/composer`:
 
 ```bash
-composer config repositories.savannabits composer https://savannabits.privato.pub/composer
+composer config repositories.coolsam composer https://coolsam.privato.pub/composer
 ```
 
 This adds the repository to your app’s `composer.json`:
@@ -27,9 +27,9 @@ This adds the repository to your app’s `composer.json`:
 ```json
 {
   "repositories": {
-    "savannabits": {
+    "coolsam": {
       "type": "composer",
-      "url": "https://savannabits.privato.pub/composer"
+      "url": "https://coolsam.privato.pub/composer"
     }
   }
 }
@@ -41,7 +41,7 @@ Privato uses HTTP basic auth on the registry host. The **username** is the email
 purchased with and the **password** is your **license key**:
 
 ```bash
-composer config --auth http-basic.savannabits.privato.pub "you@example.com" "YOUR-LICENSE-KEY"
+composer config --auth http-basic.coolsam.privato.pub "you@example.com" "YOUR-LICENSE-KEY"
 ```
 
 This writes an `auth.json` next to your `composer.json`. Add `--global` to store the
@@ -50,7 +50,7 @@ credentials in Composer’s home directory for every project on the machine inst
 :::danger[Never commit `auth.json`]
 Add `auth.json` to `.gitignore`. Your license key is a credential — sharing it breaks the
 license terms. If a key leaks, roll a new one from the
-[customer portal](https://savannabits.privato.pub/portal); the old key stops working immediately.
+[customer portal](https://coolsam.privato.pub/portal); the old key stops working immediately.
 :::
 
 ## 3. Require the package
@@ -101,7 +101,7 @@ Provide the same credentials without committing them through the `COMPOSER_AUTH`
 variable (a GitHub Actions secret, Laravel Cloud / Forge environment variable, etc.):
 
 ```bash
-export COMPOSER_AUTH='{"http-basic":{"savannabits.privato.pub":{"username":"you@example.com","password":"YOUR-LICENSE-KEY"}}}'
+export COMPOSER_AUTH='{"http-basic":{"coolsam.privato.pub":{"username":"you@example.com","password":"YOUR-LICENSE-KEY"}}}'
 composer install --no-dev --prefer-dist
 ```
 
@@ -115,10 +115,10 @@ In GitHub Actions, store the JSON as a secret and expose it to the install step:
 ```
 
 On Laravel Forge you can instead add the credentials under the server’s **Composer Package
-Authentication** settings for `savannabits.privato.pub`.
+Authentication** settings for `coolsam.privato.pub`.
 
 ## Renewals and updates
 
 Licenses include one year of updates. When it ends, Composer can still install every release
 published during that year, but not later ones. Renew to receive new releases again; your
-licenses and receipts are in the [customer portal](https://savannabits.privato.pub/portal).
+licenses and receipts are in the [customer portal](https://coolsam.privato.pub/portal).

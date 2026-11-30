@@ -10,7 +10,7 @@ sold, under the Filament Chrome Commercial License shipped with the package (`LI
 Licenses are issued and delivered through [Privato](https://privato.pub); payments are
 processed by Stripe.
 
-<a class="sb-buy-link" href="https://savannabits.privato.pub/portal/filament-chrome/checkout">Buy Filament Chrome on Privato →</a>
+<a class="sb-buy-link" href="https://coolsam.privato.pub/portal/filament-chrome/checkout">Buy Filament Chrome on Privato →</a>
 
 ## Tiers
 
@@ -19,14 +19,14 @@ processed by Stripe.
 | **Single Project** | 1 (one app with one production domain and its subdomains) | 1 year |
 | **Unlimited Projects** | Unlimited projects you own or operate, or build for clients | 1 year |
 
-Prices are shown on the [checkout page](https://savannabits.privato.pub/portal/filament-chrome/checkout).
+Prices are shown on the [checkout page](https://coolsam.privato.pub/portal/filament-chrome/checkout).
 
 ## Your license key
 
 After checkout Privato emails you a license key. Together with your purchase email it
-authenticates Composer against `savannabits.privato.pub` — see
+authenticates Composer against `coolsam.privato.pub` — see
 [Installation](/filament-chrome/installation/). Sign in to the
-[customer portal](https://savannabits.privato.pub/portal) with that email (you get a magic link,
+[customer portal](https://coolsam.privato.pub/portal) with that email (you get a magic link,
 no password) to see your licenses and receipts, copy the install commands, or roll a new key.
 
 ## In short

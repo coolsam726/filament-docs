@@ -1,32 +1,55 @@
 ---
-import { plugins } from '../plugins.mjs';
+/**
+ * Plugin catalog rows. Pass `plugins` to scope (premium / open source); omit for the full list.
+ */
+import { licenseLabel, plugins as allPlugins } from '../plugins.mjs';
+
+const { plugins = allPlugins } = Astro.props;
 ---
 
-<ul class="sb-plugin-list">
-  {
-    plugins.map((plugin, index) => (
-      <li data-reveal-child style={{ '--i': index + 2 }}>
-        <div class="sb-plugin-list__name">
-          <a href={`/${plugin.slug}/`}>{plugin.name}</a>
-          {plugin.status && <span class="sb-plugin-list__badge">{plugin.status}</span>}
-        </div>
-        <div class="sb-plugin-list__role">
-          <p>{plugin.description}</p>
-          <p class="sb-plugin-list__meta">
-            <code>{plugin.package}</code>
-            {plugin.filament && <span>Filament {plugin.filament}</span>}
-            {plugin.purchaseUrl && <span>Available on Privato</span>}
-          </p>
-        </div>
-        <div class="sb-plugin-list__links">
-          <a href={`/${plugin.slug}/`}>Docs →</a>
-          {plugin.purchaseUrl && <a href={plugin.purchaseUrl}>Buy on Privato</a>}
-          {plugin.repository && <a href={plugin.repository}>Repository</a>}
-        </div>
-      </li>
-    ))
-  }
-</ul>
+{
+  plugins.length > 0 ? (
+    <ul class="sb-plugin-list">
+      {plugins.map((plugin, index) => (
+        <li data-reveal-child style={{ '--i': index + 2 }}>
+          <div class="sb-plugin-list__name">
+            <a href={`/${plugin.slug}/`}>{plugin.name}</a>
+            <span
+              class:list={[
+                'sb-plugin-list__badge',
+                plugin.license === 'premium' ? 'sb-plugin-list__badge--premium' : 'sb-plugin-list__badge--oss',
+              ]}
+            >
+              {licenseLabel(plugin)}
+            </span>
+            {plugin.status && <span class="sb-plugin-list__badge sb-plugin-list__badge--status">{plugin.status}</span>}
+          </div>
+          <div class="sb-plugin-list__role">
+            <p>{plugin.description}</p>
+            <p class="sb-plugin-list__meta">
+              <code>{plugin.package}</code>
+              {plugin.filament && <span>Filament {plugin.filament}</span>}
+              {plugin.license === 'premium' && plugin.purchaseUrl && <span>Licensed via Privato</span>}
+              {plugin.license === 'open-source' && <span>Packagist / GitHub</span>}
+            </p>
+          </div>
+          <div class="sb-plugin-list__links">
+            <a href={`/${plugin.slug}/`}>Docs →</a>
+            {plugin.license === 'premium' && plugin.purchaseUrl && (
+              <a href={plugin.purchaseUrl}>Buy on Privato</a>
+            )}
+            {plugin.repository && <a href={plugin.repository}>Repository</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="sb-plugin-empty" data-reveal-child style={{ '--i': 2 }}>
+      No plugins in this category yet — watch this space, or{' '}
+      <a href="mailto:maosa.sam@gmail.com">tell us what you need</a>.
+    </p>
+  )
+}
 
 <style>
   .sb-plugin-list {
@@ -74,8 +97,21 @@ import { plugins } from '../plugins.mjs';
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+  }
+
+  .sb-plugin-list__badge--premium {
     color: var(--sb-orange-deep);
     background: color-mix(in srgb, var(--sb-orange) 14%, transparent);
+  }
+
+  .sb-plugin-list__badge--oss {
+    color: var(--sb-blue);
+    background: color-mix(in srgb, var(--sb-blue) 14%, transparent);
+  }
+
+  .sb-plugin-list__badge--status {
+    color: var(--sb-muted);
+    background: color-mix(in srgb, var(--sb-muted) 16%, transparent);
   }
 
   .sb-plugin-list__role p {
@@ -113,6 +149,25 @@ import { plugins } from '../plugins.mjs';
   }
 
   .sb-plugin-list__links a:hover {
+    text-decoration: underline;
+  }
+
+  .sb-plugin-empty {
+    margin: 0;
+    padding: 1.35rem 1.25rem;
+    border: 1px dashed var(--sb-line-strong);
+    border-radius: 0.65rem;
+    color: var(--sb-muted);
+    background: color-mix(in srgb, var(--sb-paper) 55%, transparent);
+  }
+
+  .sb-plugin-empty a {
+    font-weight: 600;
+    color: var(--sb-orange-deep);
+    text-decoration: none;
+  }
+
+  .sb-plugin-empty a:hover {
     text-decoration: underline;
   }
 

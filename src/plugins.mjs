@@ -6,23 +6,26 @@
  * - a row in the home page plugin list (`/`)
  * - an isolated sidebar on its own pages (see `src/route-middleware.ts`)
  *
+ * @typedef {'premium' | 'open-source'} PluginLicense
+ *
  * @typedef {object} DocumentedPlugin
  * @property {string} slug        URL segment and content directory, e.g. `filament-chrome` → `/filament-chrome/`.
  * @property {string} name        Display name.
  * @property {string} package     Composer package name.
  * @property {string} description One-line summary shown on the home page.
+ * @property {PluginLicense} license  Premium (Privato) or open source (Packagist / GitHub).
  * @property {string[]} [highlights] Short feature bullets for the home page card.
  * @property {string} [repository] Public repository URL (omit for private packages).
  * @property {string} [purchaseUrl] Privato checkout page (pricing + Stripe checkout) for paid plugins.
- * @property {string} [status]    Optional badge text (e.g. `beta`).
+ * @property {string} [status]    Optional badge text (e.g. `beta`) — not used for license.
  * @property {string} [filament]  Supported Filament versions.
  */
 
 /**
- * Savannabits' Privato team. One team registry, customer portal and checkout host serve every
- * paid plugin.
+ * Privato team slug for Savannabits paid plugins (`coolsam.privato.pub`). One team registry,
+ * customer portal and checkout host serve every paid plugin.
  */
-const privatoTeam = 'savannabits';
+const privatoTeam = 'coolsam';
 
 export const privato = {
   host: `${privatoTeam}.privato.pub`,
@@ -38,6 +41,7 @@ export const plugins = [
     slug: 'filament-chrome',
     name: 'Filament Chrome',
     package: 'coolsam/filament-chrome',
+    license: 'premium',
     description:
       'Make Filament’s chrome yours. Themes own the look; navigation modes own the layout.',
     highlights: [
@@ -46,10 +50,30 @@ export const plugins = [
       'Optional per-user theme switcher',
     ],
     purchaseUrl: privato.checkoutUrl('filament-chrome'),
-    status: 'premium',
     filament: 'v4 / v5',
   },
 ];
+
+/** @param {DocumentedPlugin} plugin */
+export function isPremium(plugin) {
+  return plugin.license === 'premium';
+}
+
+/** @param {DocumentedPlugin} plugin */
+export function isOpenSource(plugin) {
+  return plugin.license === 'open-source';
+}
+
+export const premiumPlugins = plugins.filter(isPremium);
+export const openSourcePlugins = plugins.filter(isOpenSource);
+
+/**
+ * Human-readable license label for badges and lists.
+ * @param {DocumentedPlugin} plugin
+ */
+export function licenseLabel(plugin) {
+  return isPremium(plugin) ? 'Premium' : 'Open source';
+}
 
 /**
  * @param {string} routeId Starlight route id, e.g. `filament-chrome/themes`.

@@ -13,8 +13,8 @@ published to the private Composer registry on Privato; there is no tagged releas
 ### Changed — licensing
 
 - Filament Chrome is now a paid, commercial plugin (Single Project / Unlimited Projects
-  tiers), sold through [Privato](https://savannabits.privato.pub/portal/filament-chrome/checkout) and
-  installed from the private Composer registry `savannabits.privato.pub` with your purchase
+  tiers), sold through [Privato](https://coolsam.privato.pub/portal/filament-chrome/checkout) and
+  installed from the private Composer registry `coolsam.privato.pub` with your purchase
   email and license key. See [Installation](/filament-chrome/installation/) and
   [License](/filament-chrome/license/).
 

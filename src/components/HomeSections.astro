@@ -1,20 +1,54 @@
 ---
-import { plugins, privato } from '../plugins.mjs';
+import {
+  openSourcePlugins,
+  premiumPlugins,
+  privato,
+} from '../plugins.mjs';
 import PluginIndex from './PluginIndex.astro';
 import ThemePreview from './ThemePreview.astro';
-
-const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
 ---
 
 <div class="sb-home not-content">
+  <section class="sb-section sb-section--plugins" id="plugins" aria-labelledby="plugins-heading" data-reveal>
+    <div class="sb-wrap">
+      <h2 id="plugins-heading" data-reveal-child style="--i: 0">The plugins.</h2>
+      <p class="sb-lead" data-reveal-child style="--i: 1">
+        A growing catalog of FilamentPHP plugins from Savannabits — most will be open source;
+        premium tools ship when the problem warrants a commercial product. Every entry has docs on
+        this site.
+      </p>
+
+      <div class="sb-catalog" data-reveal-child style="--i: 2">
+        <section class="sb-catalog__group" id="premium" aria-labelledby="premium-heading">
+          <div class="sb-catalog__head">
+            <h3 id="premium-heading">Premium</h3>
+            <p>Licensed through Privato. Private Composer registry, updates, and support.</p>
+          </div>
+          <PluginIndex plugins={premiumPlugins} />
+        </section>
+
+        <section class="sb-catalog__group" id="open-source" aria-labelledby="oss-heading">
+          <div class="sb-catalog__head">
+            <h3 id="oss-heading">Open source</h3>
+            <p>
+              Free on Packagist and GitHub. We’re big on OSS — more plugins will land here first.
+            </p>
+          </div>
+          <PluginIndex plugins={openSourcePlugins} />
+        </section>
+      </div>
+    </div>
+  </section>
+
   <section class="sb-band sb-band--ink" aria-labelledby="promise-heading" data-reveal>
     <div class="sb-wrap sb-band__split">
       <div data-reveal-child style="--i: 0">
-        <h2 id="promise-heading">A product, not a pile of CSS overrides.</h2>
+        <h2 id="promise-heading">Built for panels people actually use.</h2>
         <p>
-          Filament Chrome themes own every surface of the panel shell — sidebar, topbar, brand,
-          auth and fonts — while navigation modes own the layout. Filament’s render hooks, tenant
-          menu, search and notifications stay exactly where Filament puts them.
+          Whether a plugin is open source or premium, the bar is the same: thoughtful Filament UX,
+          APIs that stay out of your way, and documentation you can trust. Premium products like
+          Filament Chrome go deeper on panel chrome — themes and navigation modes that own the shell
+          without fighting Filament’s hooks.
         </p>
       </div>
       <div data-reveal-child style="--i: 1">
@@ -23,41 +57,71 @@ const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
     </div>
   </section>
 
-  <section class="sb-section" id="plugins" aria-labelledby="plugins-heading" data-reveal>
+  <section class="sb-section sb-section--muted" id="install" aria-labelledby="start-heading" data-reveal>
     <div class="sb-wrap">
-      <h2 id="plugins-heading" data-reveal-child style="--i: 0">The plugins.</h2>
+      <h2 id="start-heading" data-reveal-child style="--i: 0">Install the way the license expects.</h2>
       <p class="sb-lead" data-reveal-child style="--i: 1">
-        Premium Filament plugins, each with its own documentation section here and licensing
-        through Privato.
+        Premium plugins authenticate against Privato’s Composer registry. Open source plugins
+        install from Packagist like any other package. Use the hero walkthrough to switch between
+        products, or jump into each plugin’s docs.
       </p>
-      <PluginIndex />
-    </div>
-  </section>
-
-  <section class="sb-section sb-section--muted" aria-labelledby="start-heading" data-reveal>
-    <div class="sb-wrap">
-      <h2 id="start-heading" data-reveal-child style="--i: 0">From license to themed panel.</h2>
-      <p class="sb-lead" data-reveal-child style="--i: 1">
-        Privato hosts the checkout and a private Composer registry for every Savannabits plugin;
-        your license key is the password.
-      </p>
-      <ol class="sb-steps">
-        <li data-reveal-child style="--i: 2">
-          <strong>Buy a license</strong>
-          <code>{chrome?.purchaseUrl?.replace('https://', '')}</code>
-        </li>
-        <li data-reveal-child style="--i: 3">
-          <strong>Add the registry and key</strong>
-          <code>composer config --auth http-basic.{privato.host} you@example.com YOUR-LICENSE-KEY</code>
-        </li>
-        <li data-reveal-child style="--i: 4">
-          <strong>Require and register</strong>
-          <code>composer require {chrome?.package}</code>
-        </li>
-      </ol>
-      <div class="sb-install" data-reveal-child style="--i: 5" role="group" aria-label="Install command">
-        <code>composer require {chrome?.package}</code>
-        <a class="sb-button sb-button--primary" href="/filament-chrome/installation/">Full installation guide</a>
+      <div class="sb-install-grid">
+        <article data-reveal-child style="--i: 2">
+          <p class="sb-install-grid__label">Premium</p>
+          <h3>Privato + Composer</h3>
+          <ol class="sb-steps sb-steps--stack">
+            <li>
+              <strong>Buy a license</strong>
+              <code>{privato.host}/portal/…/checkout</code>
+            </li>
+            <li>
+              <strong>Add the registry and key</strong>
+              <code>composer config --auth http-basic.{privato.host} you@example.com YOUR-LICENSE-KEY</code>
+            </li>
+            <li>
+              <strong>Require the package</strong>
+              <code>composer require vendor/package</code>
+            </li>
+          </ol>
+          {
+            premiumPlugins[0] && (
+              <a class="sb-button sb-button--primary" href={`/${premiumPlugins[0].slug}/installation/`}>
+                Premium install guide →
+              </a>
+            )
+          }
+        </article>
+        <article data-reveal-child style="--i: 3">
+          <p class="sb-install-grid__label">Open source</p>
+          <h3>Packagist / GitHub</h3>
+          <ol class="sb-steps sb-steps--stack">
+            <li>
+              <strong>Require from Packagist</strong>
+              <code>composer require vendor/package</code>
+            </li>
+            <li>
+              <strong>Register the plugin</strong>
+              <code>Follow the plugin’s docs for PanelProvider setup</code>
+            </li>
+            <li>
+              <strong>Ship</strong>
+              <code>php artisan filament:assets</code>
+            </li>
+          </ol>
+          {
+            openSourcePlugins[0] ? (
+              <a class="sb-button sb-button--primary" href={`/${openSourcePlugins[0].slug}/`}>
+                Open source docs →
+              </a>
+            ) : (
+              <p class="sb-install-grid__note">
+                OSS entries will appear in the catalog above as they ship. Prefer building in the
+                open?{' '}
+                <a href="mailto:maosa.sam@gmail.com">Say hello</a>.
+              </p>
+            )
+          }
+        </article>
       </div>
     </div>
   </section>
@@ -66,22 +130,22 @@ const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
     <div class="sb-wrap">
       <h2 id="ecosystem-heading" data-reveal-child style="--i: 0">Everything around the plugins.</h2>
       <p class="sb-lead" data-reveal-child style="--i: 1">
-        Docs, licensing and support in one place — on filament.savannabits.com.
+        Docs, licensing and support in one place — filament.savannabits.com.
       </p>
       <div class="sb-eco-grid">
         <article data-reveal-child style="--i: 2">
           <h3>Documentation</h3>
-          <p>Installation, themes, navigation modes, branding and the theme switcher.</p>
-          <a href="/filament-chrome/">Filament Chrome docs →</a>
+          <p>Per-plugin guides for install, configuration, and day-to-day use.</p>
+          <a href="/#plugins">Browse the catalog →</a>
         </article>
         <article data-reveal-child style="--i: 3">
           <h3>Licenses</h3>
-          <p>Single Project or Unlimited Projects, with one year of updates included.</p>
-          <a href="/filament-chrome/license/">License terms →</a>
+          <p>Premium plugins use Single Project or Unlimited Projects licenses via Privato.</p>
+          <a href="/filament-chrome/license/">Example license terms →</a>
         </article>
         <article data-reveal-child style="--i: 4">
           <h3>Customer portal</h3>
-          <p>License keys, receipts, releases and key rotation — sign in with a magic link.</p>
+          <p>License keys, receipts, releases and key rotation — magic-link sign-in.</p>
           <a href={privato.portalUrl}>Open the customer portal →</a>
         </article>
         <article data-reveal-child style="--i: 5">
@@ -95,11 +159,14 @@ const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
 
   <section class="sb-cta-band" aria-labelledby="cta-heading" data-reveal>
     <div class="sb-wrap sb-cta-band__inner" data-reveal-child style="--i: 0">
-      <h2 id="cta-heading">Make your next Filament panel yours.</h2>
-      <p>Pick a license, add the repository, and ship a panel that looks like your product.</p>
+      <h2 id="cta-heading">Find the right plugin for your panel.</h2>
+      <p>
+        Jump to premium products when you need licensed tooling, or follow the open source track as
+        the catalog grows.
+      </p>
       <div class="sb-cta-row">
-        <a class="sb-button sb-button--light" href={chrome?.purchaseUrl}>Buy on Privato</a>
-        <a class="sb-button sb-button--on-dark" href="/filament-chrome/">Read the docs</a>
+        <a class="sb-button sb-button--light" href="/#premium">Premium plugins</a>
+        <a class="sb-button sb-button--on-dark" href="/#open-source">Open source</a>
       </div>
     </div>
   </section>
@@ -146,13 +213,40 @@ const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
   }
 
   .sb-section {
-    padding-block: 5rem;
+    padding-block: 3.75rem;
     border-top: 1px solid var(--sb-line);
     background: var(--sb-cream);
   }
 
+  .sb-section--plugins {
+    padding-block: 3rem 3.5rem;
+  }
+
   .sb-section--muted {
     background: var(--sb-paper);
+  }
+
+  .sb-catalog {
+    display: grid;
+    gap: 2.75rem;
+  }
+
+  .sb-catalog__head {
+    margin-bottom: 1rem;
+  }
+
+  .sb-catalog__head h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--sb-ink);
+  }
+
+  .sb-catalog__head p {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--sb-muted);
   }
 
   /* Ink band */
@@ -183,6 +277,55 @@ const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
     align-items: center;
   }
 
+  /* Install grid */
+  .sb-install-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .sb-install-grid > article {
+    padding: 1.5rem;
+    border: 1px solid var(--sb-line);
+    border-radius: 0.85rem;
+    background: var(--sb-cream);
+  }
+
+  .sb-install-grid__label {
+    margin: 0 0 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sb-orange-deep);
+  }
+
+  .sb-install-grid h3 {
+    margin: 0 0 1.15rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--sb-ink);
+  }
+
+  .sb-install-grid__note {
+    margin: 1rem 0 0;
+    color: var(--sb-muted);
+    font-size: 0.95rem;
+  }
+
+  .sb-install-grid__note a {
+    font-weight: 600;
+    color: var(--sb-orange-deep);
+    text-decoration: none;
+  }
+
+  .sb-install-grid__note a:hover {
+    text-decoration: underline;
+  }
+
+  .sb-install-grid .sb-button {
+    margin-top: 0.25rem;
+  }
+
   /* Steps */
   .sb-steps {
     display: grid;
@@ -193,18 +336,22 @@ const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
     counter-reset: step;
   }
 
+  .sb-steps--stack {
+    grid-template-columns: 1fr;
+  }
+
   .sb-steps li {
     margin: 0;
-    padding: 1.25rem 1.15rem 1.15rem;
+    padding: 1.1rem 1.05rem 1rem;
     border-top: 3px solid var(--sb-orange);
-    background: var(--sb-cream);
+    background: var(--sb-paper);
     counter-increment: step;
   }
 
   .sb-steps li::before {
     content: counter(step, decimal-leading-zero);
     display: block;
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.45rem;
     font-family: var(--sl-font-mono);
     font-size: 0.8rem;
     font-weight: 600;
@@ -214,40 +361,20 @@ const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
 
   .sb-steps strong {
     display: block;
-    margin-bottom: 0.55rem;
-    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+    font-size: 1.02rem;
     color: var(--sb-ink);
   }
 
-  .sb-steps code,
-  .sb-install code {
+  .sb-steps code {
+    display: block;
     padding: 0;
     border: 0;
     background: none;
     color: var(--sb-ink-soft);
     font-family: var(--sl-font-mono);
-    overflow-wrap: break-word;
-  }
-
-  .sb-steps code {
-    display: block;
     font-size: 0.82rem;
-  }
-
-  .sb-install {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.15rem 1.25rem;
-    border: 1px solid var(--sb-line-strong);
-    border-radius: 0.65rem;
-    background: var(--sb-cream);
-  }
-
-  .sb-install code {
-    font-size: 0.95rem;
+    overflow-wrap: break-word;
   }
 
   /* Ecosystem */
@@ -314,8 +441,8 @@ const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
   }
 
   @media (min-width: 50rem) {
-    .sb-steps {
-      grid-template-columns: repeat(3, 1fr);
+    .sb-install-grid {
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
     }
 

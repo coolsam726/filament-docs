@@ -71,6 +71,14 @@
   margin-inline: auto;
 }
 
+/* Landing CTAs jump to catalog sections under the sticky header. */
+#plugins,
+#premium,
+#open-source,
+#install {
+  scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 1rem);
+}
+
 .sb-cta-row {
   display: flex;
   flex-wrap: wrap;
