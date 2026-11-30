@@ -1,0 +1,622 @@
+---
+/**
+ * Home page hero (overrides Starlight's `Hero`, which only renders on pages with `hero`
+ * frontmatter). Copy and actions come from frontmatter; the preview is a terminal walkthrough
+ * from Anystack purchase to a themed panel.
+ */
+import { LinkButton } from '@astrojs/starlight/components';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+---
+
+<section class="sb-hero not-content" aria-labelledby="_top">
+  <div class="sb-hero__plane" aria-hidden="true"></div>
+  <div class="sb-wrap sb-hero__stage">
+    <div class="sb-hero__copy">
+      <p class="sb-hero__brand">
+        <img src="/savannabits-wordmark.svg" alt="Savannabits" width="1576" height="276" />
+      </p>
+      <h1 id="_top" data-page-title set:html={title} />
+      {tagline && <p class="sb-hero__lede" set:html={tagline} />}
+      {
+        actions.length > 0 && (
+          <div class="sb-cta-row">
+            {actions.map(({ attrs: { class: className, ...attrs } = {}, icon, link: href, text, variant }) => (
+              <LinkButton {href} {variant} icon={icon?.name} class:list={['sb-btn', className]} {...attrs}>
+                {text}
+              </LinkButton>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <figure class="sb-hero__preview" aria-label="Installation walkthrough">
+      <div
+        class="sb-term"
+        data-sb-term
+        tabindex="0"
+        aria-roledescription="carousel"
+        aria-label="Installation walkthrough. Hover or focus to pause. Use arrow keys to change steps."
+      >
+        <div class="sb-term__chrome" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <code class="sb-term__title">coolsam/filament-chrome</code>
+          <span class="sb-term__hold">paused</span>
+        </div>
+        <div class="sb-term__viewport">
+          <div class="sb-term__slide is-active" data-slide data-label="Buy">
+            <p style="--i: 0"><span class="sb-prompt">→</span> checkout.anystack.sh/filament-chrome</p>
+            <p class="sb-dim" style="--i: 1">Single Project · Unlimited Projects</p>
+            <p class="sb-ok" style="--i: 2">✓ License key sent to you@example.com</p>
+          </div>
+          <div class="sb-term__slide" data-slide data-label="Repository">
+            <p style="--i: 0">
+              <span class="sb-prompt">$</span> composer config repositories.filament-chrome composer
+              https://filament-chrome.composer.sh
+            </p>
+            <p class="sb-ok" style="--i: 1">✓ composer.json → repositories.filament-chrome</p>
+          </div>
+          <div class="sb-term__slide" data-slide data-label="Authenticate">
+            <p style="--i: 0">
+              <span class="sb-prompt">$</span> composer config http-basic.filament-chrome.composer.sh
+              <span class="sb-hi">you@example.com</span> <span class="sb-hi">YOUR-LICENSE-KEY</span>
+            </p>
+            <p class="sb-ok" style="--i: 1">✓ auth.json written</p>
+            <p class="sb-dim" style="--i: 2"># keep auth.json out of git · use COMPOSER_AUTH in CI</p>
+          </div>
+          <div class="sb-term__slide" data-slide data-label="Require">
+            <p style="--i: 0"><span class="sb-prompt">$</span> composer require coolsam/filament-chrome</p>
+            <p class="sb-ok" style="--i: 1">✓ coolsam/filament-chrome installed</p>
+            <p style="--i: 2"><span class="sb-prompt">$</span> php artisan filament:assets</p>
+            <p class="sb-ok" style="--i: 3">✓ chrome.css · theme packs · chrome-nav.js</p>
+          </div>
+          <div class="sb-term__slide" data-slide data-label="Register" data-ms="5600">
+            <p class="sb-dim" style="--i: 0"># app/Providers/Filament/AdminPanelProvider.php</p>
+            <pre class="sb-code" style="--i: 1"><code><span class="od-k">use</span> <span class="od-t">Coolsam\FilamentChrome\FilamentChromePlugin</span>;
+<span class="od-k">use</span> <span class="od-t">Coolsam\FilamentChrome\Themes\NavySidebarTheme</span>;
+
+<span class="od-k">return</span> <span class="od-v">$panel</span>
+    -&gt;<span class="od-f">plugin</span>(
+        <span class="od-t">FilamentChromePlugin</span>::<span class="od-f">make</span>()
+            -&gt;<span class="od-f">theme</span>(<span class="od-t">NavySidebarTheme</span>::<span class="od-f">make</span>())
+            -&gt;<span class="od-f">navigationTypeApp</span>()
+            -&gt;<span class="od-f">primary</span>(<span class="od-s">'#F1511B'</span>)
+    );</code></pre>
+          </div>
+          <div class="sb-term__slide" data-slide data-label="Theme switcher" data-ms="5600">
+            <p class="sb-dim" style="--i: 0"># let signed-in users pick their own chrome</p>
+            <pre class="sb-code" style="--i: 1"><code><span class="od-t">FilamentChromePlugin</span>::<span class="od-f">make</span>()
+    -&gt;<span class="od-f">theme</span>(<span class="od-t">SoftFloatingTheme</span>::<span class="od-f">make</span>())
+    -&gt;<span class="od-f">themeSwitcher</span>([
+        <span class="od-t">SoftFloatingTheme</span>::<span class="od-k">class</span>,
+        <span class="od-t">MidnightGlassTheme</span>::<span class="od-k">class</span> =&gt; <span class="od-s">'Midnight Glass'</span>,
+        <span class="od-t">NeoBrutalistTheme</span>::<span class="od-k">class</span>,
+    ]);</code></pre>
+          </div>
+          <div class="sb-term__slide" data-slide data-label="Serve">
+            <p style="--i: 0"><span class="sb-prompt">$</span> php artisan serve</p>
+            <p class="sb-hi" style="--i: 1">http://127.0.0.1:8000/admin</p>
+            <p class="sb-ok" style="--i: 2">✓ Navy Sidebar · App navigation · your brand colors</p>
+            <p class="sb-cursor" style="--i: 3" aria-hidden="true"></p>
+          </div>
+        </div>
+        <div class="sb-term__footer">
+          <div class="sb-term__dots" role="tablist" aria-label="Walkthrough steps"></div>
+          <button type="button" class="sb-term__pin" data-pin aria-pressed="false">Pin step</button>
+        </div>
+        <div class="sb-term__progress" aria-hidden="true"><span></span></div>
+      </div>
+      <figcaption>Hover to pause · pin a step to study it · ← → to move</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const DEFAULT_MS = 3400;
+
+  for (const term of document.querySelectorAll<HTMLElement>('[data-sb-term]')) {
+    const slides = [...term.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = term.querySelector<HTMLElement>('.sb-term__dots')!;
+    const pin = term.querySelector<HTMLButtonElement>('[data-pin]')!;
+    const progress = term.querySelector<HTMLElement>('.sb-term__progress span')!;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let index = 0;
+    let timer: number | undefined;
+    let held = false;
+    let pinned = false;
+
+    const buttons = slides.map((slide, slideIndex) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.role = 'tab';
+      button.ariaLabel = slide.dataset.label ?? `Step ${slideIndex + 1}`;
+      button.addEventListener('click', () => show(slideIndex));
+      dots.append(button);
+
+      return button;
+    });
+
+    const durationOf = (slide: HTMLElement) => Number(slide.dataset.ms ?? DEFAULT_MS);
+
+    function schedule() {
+      window.clearTimeout(timer);
+      term.classList.remove('is-playing');
+
+      if (reducedMotion || held || pinned) {
+        return;
+      }
+
+      const duration = durationOf(slides[index]);
+      term.style.setProperty('--slide-ms', `${duration}ms`);
+      void progress.offsetWidth;
+      term.classList.add('is-playing');
+      timer = window.setTimeout(() => show((index + 1) % slides.length), duration);
+    }
+
+    function show(nextIndex: number) {
+      slides[index].classList.remove('is-active', 'is-typing');
+      index = (nextIndex + slides.length) % slides.length;
+      slides[index].classList.add('is-active');
+
+      if (!reducedMotion) {
+        slides[index].classList.add('is-typing');
+      }
+
+      buttons.forEach((button, buttonIndex) => {
+        button.ariaSelected = String(buttonIndex === index);
+      });
+
+      schedule();
+    }
+
+    const hold = (value: boolean) => {
+      held = value;
+      term.classList.toggle('is-held', held || pinned);
+      schedule();
+    };
+
+    term.addEventListener('mouseenter', () => hold(true));
+    term.addEventListener('mouseleave', () => hold(false));
+    term.addEventListener('focusin', () => hold(true));
+    term.addEventListener('focusout', (event) => {
+      if (!term.contains(event.relatedTarget as Node | null)) {
+        hold(false);
+      }
+    });
+    term.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        show(index + 1);
+      } else if (event.key === 'ArrowLeft') {
+        show(index - 1);
+      }
+    });
+    pin.addEventListener('click', () => {
+      pinned = !pinned;
+      pin.ariaPressed = String(pinned);
+      hold(held);
+    });
+
+    show(0);
+  }
+</script>
+
+<style>
+  .sb-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--sl-nav-height));
+    overflow: clip;
+    background:
+      radial-gradient(ellipse 70% 55% at 12% 20%, var(--sb-hero-wash-a), transparent 58%),
+      radial-gradient(ellipse 55% 45% at 92% 78%, var(--sb-hero-wash-b), transparent 52%),
+      var(--sb-hero-base);
+  }
+
+  .sb-hero__plane {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--sb-hero-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--sb-hero-grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 100%);
+    animation: sb-grid-drift 32s linear infinite;
+  }
+
+  .sb-hero__stage {
+    position: relative;
+    display: grid;
+    gap: 2.75rem;
+    align-items: center;
+    padding-block: 3.25rem 4rem;
+  }
+
+  .sb-hero__copy {
+    max-width: 34rem;
+  }
+
+  .sb-hero__brand {
+    margin: 0 0 1.5rem;
+    animation: sb-rise 0.85s var(--sb-ease) both;
+  }
+
+  .sb-hero__brand img {
+    display: block;
+    width: min(100%, 17rem);
+    height: auto;
+    transform-origin: left center;
+    animation: sb-brand-settle 1.1s var(--sb-ease) both;
+  }
+
+  .sb-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 4.8vw, 3.35rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    color: var(--sb-ink);
+    animation: sb-rise 0.85s var(--sb-ease) 0.08s both;
+  }
+
+  .sb-hero h1 :global(em) {
+    font-style: normal;
+    color: var(--sb-orange);
+  }
+
+  .sb-hero__lede {
+    margin: 0 0 1.75rem;
+    max-width: 32rem;
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    color: var(--sb-muted);
+    animation: sb-rise 0.85s var(--sb-ease) 0.14s both;
+  }
+
+  .sb-hero__copy .sb-cta-row {
+    animation: sb-rise 0.85s var(--sb-ease) 0.2s both;
+  }
+
+  .sb-hero__preview {
+    margin: 0;
+    width: min(100%, 42rem);
+    animation: sb-preview-in 1.05s var(--sb-ease) 0.18s both;
+  }
+
+  .sb-hero__preview figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.84rem;
+    color: var(--sb-muted);
+  }
+
+  /* Terminal */
+  .sb-term {
+    --slide-ms: 3400ms;
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #17120f;
+    color: #f3ebe4;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow:
+      inset 0 1px rgb(255 255 255 / 0.06),
+      0 32px 70px -28px rgb(28 20 17 / 0.58);
+    animation: sb-term-glow 6s ease-in-out infinite alternate;
+  }
+
+  .sb-term:focus-visible {
+    outline: 2px solid var(--sb-orange);
+    outline-offset: 3px;
+  }
+
+  .sb-term__chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.07);
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  .sb-term__chrome > span:not(.sb-term__hold) {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 50%;
+  }
+
+  .sb-term__chrome > span:nth-child(1) {
+    background: #e07a5a;
+  }
+
+  .sb-term__chrome > span:nth-child(2) {
+    background: #d4a574;
+  }
+
+  .sb-term__chrome > span:nth-child(3) {
+    background: #6a9b7a;
+  }
+
+  .sb-term__title {
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.78rem;
+    color: rgb(243 235 228 / 0.45);
+  }
+
+  .sb-term__hold {
+    display: none;
+    margin-left: 0.75rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.3rem;
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fffaf6;
+    background: rgb(241 81 27 / 0.85);
+  }
+
+  .sb-term:global(.is-held) .sb-term__hold {
+    display: inline-block;
+  }
+
+  .sb-term__viewport {
+    position: relative;
+    min-height: 20.5rem;
+    font-family: var(--sl-font-mono);
+    font-size: clamp(0.85rem, 1.25vw, 0.98rem);
+    line-height: 1.6;
+  }
+
+  .sb-term__slide {
+    position: absolute;
+    inset: 1.35rem 1.45rem 1.55rem;
+    opacity: 0;
+    transform: translateY(0.65rem) scale(0.985);
+    pointer-events: none;
+    overflow-wrap: anywhere;
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease;
+  }
+
+  .sb-term__slide:global(.is-active) {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .sb-term__slide:global(.is-typing) > * {
+    animation: sb-line-in 0.42s var(--sb-ease) both;
+    animation-delay: calc(var(--i, 0) * 0.18s + 0.08s);
+  }
+
+  .sb-term__slide p {
+    margin: 0 0 0.45rem;
+  }
+
+  .sb-prompt {
+    margin-right: 0.45rem;
+    color: #ff7a4d;
+  }
+
+  .sb-dim {
+    color: rgb(243 235 228 / 0.55);
+  }
+
+  .sb-ok {
+    color: #8fbf9a;
+  }
+
+  .sb-hi {
+    color: #7eb6d9;
+    font-weight: 500;
+  }
+
+  .sb-code {
+    margin: 0.45rem 0 0;
+    padding: 0.75rem 0.85rem;
+    overflow: auto;
+    border: 0;
+    border-radius: 0.45rem;
+    background: #282c34;
+    color: #abb2bf;
+    font-size: 0.82em;
+    line-height: 1.55;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35);
+  }
+
+  .sb-code code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .od-k {
+    color: #c678dd;
+  }
+
+  .od-s {
+    color: #98c379;
+  }
+
+  .od-f {
+    color: #61afef;
+  }
+
+  .od-t {
+    color: #e5c07b;
+  }
+
+  .od-v {
+    color: #e06c75;
+  }
+
+  .sb-cursor {
+    display: inline-block;
+    width: 0.55rem;
+    height: 1.05em;
+    background: #ff7a4d;
+    animation: sb-blink 1s steps(1) infinite !important;
+  }
+
+  .sb-term__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.15rem 0.85rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+    background: rgb(255 255 255 / 0.02);
+  }
+
+  .sb-term__dots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .sb-term__dots :global(button) {
+    width: 0.55rem;
+    height: 0.55rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(243 235 228 / 0.28);
+    cursor: pointer;
+    transition:
+      width 0.18s ease,
+      background 0.18s ease;
+  }
+
+  .sb-term__dots :global(button[aria-selected='true']) {
+    width: 1.25rem;
+    background: #ff7a4d;
+  }
+
+  .sb-term__dots :global(button:focus-visible),
+  .sb-term__pin:focus-visible {
+    outline: 2px solid #ff7a4d;
+    outline-offset: 2px;
+  }
+
+  .sb-term__pin {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: rgb(243 235 228 / 0.72);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+  }
+
+  .sb-term__pin:hover,
+  .sb-term__pin[aria-pressed='true'] {
+    color: #fffaf6;
+    border-color: rgb(241 81 27 / 0.55);
+    background: rgb(241 81 27 / 0.18);
+  }
+
+  .sb-term__progress {
+    height: 2px;
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .sb-term__progress span {
+    display: block;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(90deg, #ff7a4d, var(--sb-blue));
+  }
+
+  .sb-term:global(.is-playing) .sb-term__progress span {
+    animation: sb-progress var(--slide-ms) linear;
+  }
+
+  .sb-term:global(.is-held) .sb-term__progress span {
+    animation-play-state: paused;
+  }
+
+  @keyframes sb-grid-drift {
+    to {
+      background-position: 56px 56px;
+    }
+  }
+
+  @keyframes sb-brand-settle {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes sb-preview-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) scale(0.98);
+    }
+  }
+
+  @keyframes sb-line-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.35rem);
+    }
+  }
+
+  @keyframes sb-term-glow {
+    to {
+      box-shadow:
+        inset 0 1px rgb(255 255 255 / 0.06),
+        0 36px 80px -26px rgb(241 81 27 / 0.32);
+    }
+  }
+
+  @keyframes sb-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes sb-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .sb-hero__stage {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+      gap: 2.5rem;
+      padding-block: 3.25rem 4.25rem;
+    }
+
+    .sb-hero__preview {
+      width: 100%;
+    }
+
+    .sb-term__viewport {
+      min-height: 23rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-hero *,
+    .sb-hero__plane {
+      animation: none !important;
+    }
+  }
+</style>

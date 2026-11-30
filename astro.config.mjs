@@ -21,6 +21,10 @@ export default defineConfig({
         replacesTitle: true,
       },
       favicon: '/favicon.svg',
+      components: {
+        Hero: './src/components/HomeHero.astro',
+        SiteTitle: './src/components/SiteTitle.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/coolsam726' },
       ],
@@ -28,7 +32,7 @@ export default defineConfig({
         almasixTheme({
           github: 'coolsam726/filament-docs',
           product: 'Filament',
-          hubUrl: 'https://almasix.com',
+          hubUrl: 'https://filament.savannabits.com',
         }),
       ],
       // Site-specific CSS only — theme CSS is injected by @almasix/starlight-theme.

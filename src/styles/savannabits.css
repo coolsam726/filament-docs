@@ -7,14 +7,177 @@
   margin-bottom: 0.5rem;
 }
 
-.plugin-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  font-size: var(--sl-text-xs);
+/* Landing page tokens — mirror almasix.com, keyed to Starlight's theme switch. */
+:root {
+  --sb-orange: #f1511b;
+  --sb-orange-deep: #ff8a5c;
+  --sb-blue: #4a9bc9;
+  --sb-ink: #f3ebe4;
+  --sb-ink-soft: #e4d8ce;
+  --sb-paper: #1c1714;
+  --sb-cream: var(--sl-color-black);
+  --sb-muted: #a8988c;
+  --sb-line: rgb(243 235 228 / 0.12);
+  --sb-line-strong: rgb(243 235 228 / 0.2);
+  --sb-hero-wash-a: rgb(241 81 27 / 0.18);
+  --sb-hero-wash-b: rgb(74 155 201 / 0.14);
+  --sb-hero-base: linear-gradient(180deg, #1a1411 0%, #14110e 55%, #0f0d0b 100%);
+  --sb-hero-grid: rgb(243 235 228 / 0.045);
+  --sb-band-ink-bg: linear-gradient(135deg, #2a201b 0%, #1f1814 55%, #2e221c 100%);
+  --sb-cta-band-bg: linear-gradient(145deg, #a3330e 0%, #f1511b 50%, #c43a0f 100%);
+  --sb-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.plugin-meta code {
-  font-size: inherit;
+:root[data-theme='light'] {
+  --sb-orange-deep: #c43a0f;
+  --sb-blue: #286291;
+  --sb-ink: #1c1411;
+  --sb-ink-soft: #2a211c;
+  --sb-paper: #fbe6d2;
+  --sb-muted: #6a5c54;
+  --sb-line: rgb(28 20 17 / 0.12);
+  --sb-line-strong: rgb(28 20 17 / 0.2);
+  --sb-hero-wash-a: rgb(241 81 27 / 0.14);
+  --sb-hero-wash-b: rgb(40 98 145 / 0.12);
+  --sb-hero-base: linear-gradient(180deg, #fff1e3 0%, #fff7ef 100%);
+  --sb-hero-grid: rgb(28 20 17 / 0.035);
+  --sb-band-ink-bg: linear-gradient(135deg, #241a16 0%, #1c1411 55%, #2a1c16 100%);
+  --sb-cta-band-bg: linear-gradient(145deg, #c43a0f 0%, #f1511b 48%, #d45520 100%);
+}
+
+/* Home page runs edge to edge: sections own their own width via .sb-wrap. */
+:root:has(.sb-hero) main {
+  padding: 0;
+}
+
+:root:has(.sb-hero) .content-panel {
+  padding: 0;
+}
+
+:root:has(.sb-hero) .content-panel > .sl-container {
+  max-width: none;
+}
+
+:root:has(.sb-hero) .sl-markdown-content {
+  margin: 0;
+}
+
+:root:has(.sb-hero) footer {
+  padding: 2rem clamp(1.25rem, 4vw, 2rem);
+}
+
+.sb-wrap {
+  width: min(100% - 2 * clamp(1.25rem, 4vw, 2rem), 72rem);
+  margin-inline: auto;
+}
+
+.sb-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Buttons: hero LinkButtons (`.sb-btn`) and plain links (`.sb-button`). */
+a.sl-link-button.sb-btn,
+a.sb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.9rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: var(--sl-text-base);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: none;
+  transition:
+    transform 0.22s var(--sb-ease),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+a.sl-link-button.sb-btn:hover,
+a.sb-button:hover {
+  transform: translateY(-2px);
+}
+
+a.sl-link-button.sb-btn.primary,
+a.sb-button--primary {
+  background: var(--sb-orange);
+  color: #fff !important;
+  box-shadow: 0 10px 24px -14px rgb(241 81 27 / 0.8);
+}
+
+a.sl-link-button.sb-btn.primary:hover,
+a.sb-button--primary:hover {
+  background: #c43a0f;
+  box-shadow: 0 14px 28px -12px rgb(196 58 15 / 0.75);
+}
+
+a.sl-link-button.sb-btn:not(.primary) {
+  background: color-mix(in srgb, var(--sb-cream) 45%, transparent);
+  border-color: var(--sb-line-strong);
+  color: var(--sb-ink) !important;
+}
+
+a.sl-link-button.sb-btn:not(.primary):hover {
+  border-color: var(--sb-orange);
+  color: var(--sb-orange-deep) !important;
+}
+
+a.sb-button--light {
+  background: #fff;
+  color: #a3330e !important;
+}
+
+a.sb-button--light:hover {
+  background: #fff7ef;
+}
+
+a.sb-button--on-dark {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff !important;
+}
+
+a.sb-button--on-dark:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+
+@keyframes sb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* Scroll reveal: sections start `.is-pending` and swap to `.is-revealed` in view. */
+.is-pending [data-reveal-child] {
+  opacity: 0;
+}
+
+.is-revealed [data-reveal-child] {
+  animation: sb-rise 0.7s var(--sb-ease) both;
+  animation-delay: calc(var(--i, 0) * 0.07s);
+}
+
+/* Buy link on the License page. */
+.sb-buy-link {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+  font-weight: 650;
+  text-decoration: none;
+  color: #fff !important;
+  background: var(--sb-orange);
+}
+
+.sb-buy-link:hover {
+  background: #c43a0f;
 }

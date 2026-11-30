@@ -1,20 +1,128 @@
 ---
-import { Badge, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import { plugins } from '../plugins.mjs';
 ---
 
-<CardGrid>
+<ul class="sb-plugin-list">
   {
-    plugins.map((plugin) => (
-      <div class="plugin-card">
-        <LinkCard title={plugin.name} href={`/${plugin.slug}/`} description={plugin.description} />
-        <div class="plugin-meta">
-          <code>{plugin.package}</code>
-          {plugin.filament && <Badge text={`Filament ${plugin.filament}`} variant="note" />}
-          {plugin.status && <Badge text={plugin.status} variant="caution" />}
+    plugins.map((plugin, index) => (
+      <li data-reveal-child style={{ '--i': index + 2 }}>
+        <div class="sb-plugin-list__name">
+          <a href={`/${plugin.slug}/`}>{plugin.name}</a>
+          {plugin.status && <span class="sb-plugin-list__badge">{plugin.status}</span>}
+        </div>
+        <div class="sb-plugin-list__role">
+          <p>{plugin.description}</p>
+          <p class="sb-plugin-list__meta">
+            <code>{plugin.package}</code>
+            {plugin.filament && <span>Filament {plugin.filament}</span>}
+            {plugin.purchaseUrl && <span>Available on Anystack</span>}
+          </p>
+        </div>
+        <div class="sb-plugin-list__links">
+          <a href={`/${plugin.slug}/`}>Docs →</a>
+          {plugin.purchaseUrl && <a href={plugin.purchaseUrl}>Buy on Anystack</a>}
           {plugin.repository && <a href={plugin.repository}>Repository</a>}
         </div>
-      </div>
+      </li>
     ))
   }
-</CardGrid>
+</ul>
+
+<style>
+  .sb-plugin-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--sb-line);
+  }
+
+  .sb-plugin-list li {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--sb-line);
+    align-items: baseline;
+    transition:
+      background 0.25s ease,
+      padding-left 0.25s ease;
+  }
+
+  .sb-plugin-list li:hover {
+    background: color-mix(in srgb, var(--sb-orange) 5%, transparent);
+  }
+
+  .sb-plugin-list__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sb-plugin-list__name a {
+    font-size: 1.25rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--sb-ink);
+    text-decoration: none;
+  }
+
+  .sb-plugin-list__badge {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sb-orange-deep);
+    background: color-mix(in srgb, var(--sb-orange) 14%, transparent);
+  }
+
+  .sb-plugin-list__role p {
+    margin: 0;
+    color: var(--sb-muted);
+  }
+
+  .sb-plugin-list__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin-top: 0.5rem !important;
+    font-size: 0.85rem;
+  }
+
+  .sb-plugin-list__meta code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sb-ink);
+    font-size: inherit;
+  }
+
+  .sb-plugin-list__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .sb-plugin-list__links a {
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--sb-orange-deep);
+  }
+
+  .sb-plugin-list__links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 50rem) {
+    .sb-plugin-list li {
+      grid-template-columns: 14rem 1fr auto;
+    }
+
+    .sb-plugin-list li:hover {
+      padding-left: 0.5rem;
+    }
+  }
+</style>

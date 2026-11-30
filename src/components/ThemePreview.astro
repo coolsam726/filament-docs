@@ -1,0 +1,346 @@
+---
+/**
+ * CSS-drawn Filament panel that cross-fades through bundled Filament Chrome themes.
+ * Palettes approximate the themes of the same name.
+ */
+const themes = [
+  {
+    name: 'Shamar',
+    rail: '#fff3ec', railInk: '#8a3413', canvas: '#fffaf6', surface: '#ffffff',
+    line: '#f4dccf', ink: '#2b1a12', muted: '#e9c9b8', primary: '#f1511b', accent: '#286291',
+    radius: '0.6rem', border: '1px', shadow: '0 1px 2px rgb(43 26 18 / 0.06)',
+  },
+  {
+    name: 'Navy Sidebar',
+    rail: '#14213d', railInk: '#c9d6f2', canvas: '#f3f6fb', surface: '#ffffff',
+    line: '#e1e7f2', ink: '#14213d', muted: '#cfd8ea', primary: '#3b6cf6', accent: '#14213d',
+    radius: '0.75rem', border: '1px', shadow: '0 6px 16px rgb(20 33 61 / 0.08)',
+  },
+  {
+    name: 'Neo Brutalist',
+    rail: '#ffd23f', railInk: '#111111', canvas: '#fff6d6', surface: '#ffffff',
+    line: '#111111', ink: '#111111', muted: '#d9cfae', primary: '#ff6b9d', accent: '#111111',
+    radius: '0.35rem', border: '2px', shadow: '3px 3px 0 #111111',
+  },
+  {
+    name: 'Warm Forest Editorial',
+    rail: '#23402f', railInk: '#e8e0cc', canvas: '#f6f1e6', surface: '#fffdf8',
+    line: '#e3dac6', ink: '#1f2a22', muted: '#ddd3bd', primary: '#2f6b4a', accent: '#b0863c',
+    radius: '0.6rem', border: '1px', shadow: '0 1px 2px rgb(31 42 34 / 0.08)',
+  },
+];
+
+const secondsPerTheme = 4;
+const cycleSeconds = themes.length * secondsPerTheme;
+---
+
+<figure class="sb-preview" aria-label="A Filament panel restyled by Filament Chrome themes">
+  <div class="sb-preview__window">
+    <div class="sb-preview__bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <code>admin.acme.test</code>
+    </div>
+    <div class="sb-preview__viewport" aria-hidden="true">
+      {
+        themes.map((theme, index) => (
+          <div
+            class="sb-panel"
+            style={{
+              '--rail': theme.rail,
+              '--rail-ink': theme.railInk,
+              '--canvas': theme.canvas,
+              '--surface': theme.surface,
+              '--line': theme.line,
+              '--ink': theme.ink,
+              '--muted': theme.muted,
+              '--primary': theme.primary,
+              '--accent': theme.accent,
+              '--radius': theme.radius,
+              '--border': theme.border,
+              '--shadow': theme.shadow,
+              '--cycle': `${cycleSeconds}s`,
+              '--delay': index === 0 ? '0s' : `-${cycleSeconds - index * secondsPerTheme}s`,
+            }}
+          >
+            <div class="sb-panel__rail">
+              <i class="sb-panel__logo" />
+              <i class="sb-panel__nav is-active" />
+              <i class="sb-panel__nav" />
+              <i class="sb-panel__nav" />
+              <i class="sb-panel__nav is-short" />
+              <i class="sb-panel__nav" />
+            </div>
+            <div class="sb-panel__main">
+              <div class="sb-panel__top">
+                <i class="sb-panel__search" />
+                <i class="sb-panel__avatar" />
+              </div>
+              <div class="sb-panel__body">
+                <i class="sb-panel__heading" />
+                <div class="sb-panel__stats">
+                  <div class="sb-card"><i /><b /></div>
+                  <div class="sb-card"><i /><b /></div>
+                  <div class="sb-card"><i /><b /></div>
+                </div>
+                <div class="sb-card sb-card--chart">
+                  {[42, 64, 38, 78, 56, 88, 70].map((height) => (
+                    <span style={{ height: `${height}%` }} />
+                  ))}
+                </div>
+              </div>
+            </div>
+            <span class="sb-panel__label">{theme.name}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption>One panel, ten bundled themes — four shown here.</figcaption>
+</figure>
+
+<style>
+  .sb-preview {
+    margin: 0;
+  }
+
+  .sb-preview figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.84rem;
+    color: var(--sb-band-muted, currentColor);
+  }
+
+  .sb-preview__window {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #17120f;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 32px 70px -28px rgb(0 0 0 / 0.6);
+  }
+
+  .sb-preview__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.07);
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  .sb-preview__bar span {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 50%;
+  }
+
+  .sb-preview__bar span:nth-child(1) {
+    background: #e07a5a;
+  }
+
+  .sb-preview__bar span:nth-child(2) {
+    background: #d4a574;
+  }
+
+  .sb-preview__bar span:nth-child(3) {
+    background: #6a9b7a;
+  }
+
+  .sb-preview__bar code {
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.75rem;
+    color: rgb(243 235 228 / 0.45);
+  }
+
+  .sb-preview__viewport {
+    position: relative;
+    aspect-ratio: 16 / 10;
+  }
+
+  .sb-panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 24% 1fr;
+    background: var(--canvas);
+    color: var(--ink);
+    animation: sb-theme-cycle var(--cycle) var(--delay) infinite both ease-in-out;
+  }
+
+  .sb-panel i,
+  .sb-panel b {
+    display: block;
+  }
+
+  .sb-panel__rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.9rem 0.7rem;
+    background: var(--rail);
+    border-right: var(--border) solid var(--line);
+  }
+
+  .sb-panel__logo {
+    height: 0.9rem;
+    width: 70%;
+    margin-bottom: 0.6rem;
+    border-radius: 0.3rem;
+    background: var(--primary);
+  }
+
+  .sb-panel__nav {
+    height: 0.55rem;
+    width: 85%;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--rail-ink) 28%, transparent);
+  }
+
+  .sb-panel__nav.is-short {
+    width: 55%;
+  }
+
+  .sb-panel__nav.is-active {
+    width: 100%;
+    height: 1.2rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--primary) 85%, var(--rail));
+  }
+
+  .sb-panel__main {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+  }
+
+  .sb-panel__top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--surface);
+    border-bottom: var(--border) solid var(--line);
+  }
+
+  .sb-panel__search {
+    flex: 0 1 45%;
+    height: 1.1rem;
+    border-radius: 999px;
+    background: var(--canvas);
+    border: var(--border) solid var(--line);
+  }
+
+  .sb-panel__avatar {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .sb-panel__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.9rem;
+    min-height: 0;
+  }
+
+  .sb-panel__heading {
+    height: 0.8rem;
+    width: 38%;
+    border-radius: 999px;
+    background: var(--ink);
+    opacity: 0.85;
+  }
+
+  .sb-panel__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .sb-card {
+    padding: 0.65rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: var(--border) solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .sb-card i {
+    height: 0.4rem;
+    width: 55%;
+    border-radius: 999px;
+    background: var(--muted);
+  }
+
+  .sb-card b {
+    height: 0.85rem;
+    width: 75%;
+    margin-top: 0.45rem;
+    border-radius: 0.25rem;
+    background: var(--ink);
+  }
+
+  .sb-panel__stats .sb-card:first-child b {
+    background: var(--primary);
+  }
+
+  .sb-card--chart {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 6%;
+    min-height: 0;
+    padding: 0.9rem 1rem 0.75rem;
+  }
+
+  .sb-card--chart span {
+    flex: 1;
+    border-radius: 0.25rem 0.25rem 0 0;
+    background: color-mix(in srgb, var(--primary) 30%, var(--surface));
+  }
+
+  .sb-card--chart span:nth-child(6) {
+    background: var(--primary);
+  }
+
+  .sb-panel__label {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #fff1e3;
+    background: rgb(23 18 15 / 0.82);
+    backdrop-filter: blur(6px);
+  }
+
+  @keyframes sb-theme-cycle {
+    0%,
+    22% {
+      opacity: 1;
+    }
+    25%,
+    97% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-panel {
+      animation: none;
+    }
+
+    .sb-panel:not(:first-child) {
+      opacity: 0;
+    }
+  }
+</style>

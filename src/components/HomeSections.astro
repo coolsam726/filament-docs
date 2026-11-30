@@ -1,0 +1,334 @@
+---
+import { anystack, plugins } from '../plugins.mjs';
+import PluginIndex from './PluginIndex.astro';
+import ThemePreview from './ThemePreview.astro';
+
+const chrome = plugins.find((plugin) => plugin.slug === 'filament-chrome');
+const chromeAnystack = anystack('filament-chrome');
+---
+
+<div class="sb-home not-content">
+  <section class="sb-band sb-band--ink" aria-labelledby="promise-heading" data-reveal>
+    <div class="sb-wrap sb-band__split">
+      <div data-reveal-child style="--i: 0">
+        <h2 id="promise-heading">A product, not a pile of CSS overrides.</h2>
+        <p>
+          Filament Chrome themes own every surface of the panel shell — sidebar, topbar, brand,
+          auth and fonts — while navigation modes own the layout. Filament’s render hooks, tenant
+          menu, search and notifications stay exactly where Filament puts them.
+        </p>
+      </div>
+      <div data-reveal-child style="--i: 1">
+        <ThemePreview />
+      </div>
+    </div>
+  </section>
+
+  <section class="sb-section" id="plugins" aria-labelledby="plugins-heading" data-reveal>
+    <div class="sb-wrap">
+      <h2 id="plugins-heading" data-reveal-child style="--i: 0">The plugins.</h2>
+      <p class="sb-lead" data-reveal-child style="--i: 1">
+        Premium Filament plugins, each with its own documentation section here and licensing
+        through Anystack.
+      </p>
+      <PluginIndex />
+    </div>
+  </section>
+
+  <section class="sb-section sb-section--muted" aria-labelledby="start-heading" data-reveal>
+    <div class="sb-wrap">
+      <h2 id="start-heading" data-reveal-child style="--i: 0">From license to themed panel.</h2>
+      <p class="sb-lead" data-reveal-child style="--i: 1">
+        Anystack hosts the checkout and a private Composer repository; your license key is the
+        password.
+      </p>
+      <ol class="sb-steps">
+        <li data-reveal-child style="--i: 2">
+          <strong>Buy a license</strong>
+          <code>{chromeAnystack.checkoutUrl.replace('https://', '')}</code>
+        </li>
+        <li data-reveal-child style="--i: 3">
+          <strong>Add the repository and key</strong>
+          <code>composer config http-basic.{chromeAnystack.composerHost} you@example.com YOUR-LICENSE-KEY</code>
+        </li>
+        <li data-reveal-child style="--i: 4">
+          <strong>Require and register</strong>
+          <code>composer require {chrome?.package}</code>
+        </li>
+      </ol>
+      <div class="sb-install" data-reveal-child style="--i: 5" role="group" aria-label="Install command">
+        <code>composer require {chrome?.package}</code>
+        <a class="sb-button sb-button--primary" href="/filament-chrome/installation/">Full installation guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sb-section" aria-labelledby="ecosystem-heading" data-reveal>
+    <div class="sb-wrap">
+      <h2 id="ecosystem-heading" data-reveal-child style="--i: 0">Everything around the plugins.</h2>
+      <p class="sb-lead" data-reveal-child style="--i: 1">
+        Docs, licensing and support in one place — on filament.savannabits.com.
+      </p>
+      <div class="sb-eco-grid">
+        <article data-reveal-child style="--i: 2">
+          <h3>Documentation</h3>
+          <p>Installation, themes, navigation modes, branding and the theme switcher.</p>
+          <a href="/filament-chrome/">Filament Chrome docs →</a>
+        </article>
+        <article data-reveal-child style="--i: 3">
+          <h3>Licenses</h3>
+          <p>Single Project or Unlimited Projects, with one year of updates included.</p>
+          <a href="/filament-chrome/license/">License terms →</a>
+        </article>
+        <article data-reveal-child style="--i: 4">
+          <h3>Your Anystack account</h3>
+          <p>License keys, invoices, activations and renewals for everything you bought.</p>
+          <a href="https://auth.anystack.sh">Sign in to Anystack →</a>
+        </article>
+        <article data-reveal-child style="--i: 5">
+          <h3>Support</h3>
+          <p>Licensing or product questions go straight to the author.</p>
+          <a href="mailto:maosa.sam@gmail.com">maosa.sam@gmail.com →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sb-cta-band" aria-labelledby="cta-heading" data-reveal>
+    <div class="sb-wrap sb-cta-band__inner" data-reveal-child style="--i: 0">
+      <h2 id="cta-heading">Make your next Filament panel yours.</h2>
+      <p>Pick a license, add the repository, and ship a panel that looks like your product.</p>
+      <div class="sb-cta-row">
+        <a class="sb-button sb-button--light" href={chromeAnystack.checkoutUrl}>Buy on Anystack</a>
+        <a class="sb-button sb-button--on-dark" href="/filament-chrome/">Read the docs</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const sections = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.replace('is-pending', 'is-revealed');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+
+    for (const section of sections) {
+      section.classList.add('is-pending');
+      observer.observe(section);
+    }
+  }
+</script>
+
+<style>
+  .sb-home h2 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--sb-ink);
+  }
+
+  .sb-lead {
+    max-width: 40rem;
+    margin: 0 0 2.25rem;
+    font-size: 1.08rem;
+    color: var(--sb-muted);
+  }
+
+  .sb-section {
+    padding-block: 5rem;
+    border-top: 1px solid var(--sb-line);
+    background: var(--sb-cream);
+  }
+
+  .sb-section--muted {
+    background: var(--sb-paper);
+  }
+
+  /* Ink band */
+  .sb-band {
+    padding-block: 4.75rem;
+  }
+
+  .sb-band--ink {
+    --sb-band-muted: rgb(244 235 228 / 0.7);
+    background: var(--sb-band-ink-bg);
+    color: #f4ebe4;
+  }
+
+  .sb-band--ink h2 {
+    color: #fffaf6;
+  }
+
+  .sb-band--ink p {
+    max-width: 36rem;
+    margin: 0;
+    font-size: 1.12rem;
+    color: rgb(244 235 228 / 0.78);
+  }
+
+  .sb-band__split {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  /* Steps */
+  .sb-steps {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .sb-steps li {
+    margin: 0;
+    padding: 1.25rem 1.15rem 1.15rem;
+    border-top: 3px solid var(--sb-orange);
+    background: var(--sb-cream);
+    counter-increment: step;
+  }
+
+  .sb-steps li::before {
+    content: counter(step, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.55rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--sb-orange-deep);
+  }
+
+  .sb-steps strong {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-size: 1.05rem;
+    color: var(--sb-ink);
+  }
+
+  .sb-steps code,
+  .sb-install code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sb-ink-soft);
+    font-family: var(--sl-font-mono);
+    overflow-wrap: break-word;
+  }
+
+  .sb-steps code {
+    display: block;
+    font-size: 0.82rem;
+  }
+
+  .sb-install {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--sb-line-strong);
+    border-radius: 0.65rem;
+    background: var(--sb-cream);
+  }
+
+  .sb-install code {
+    font-size: 0.95rem;
+  }
+
+  /* Ecosystem */
+  .sb-eco-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .sb-eco-grid article {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--sb-line);
+    border-radius: 0.85rem;
+    background: var(--sb-paper);
+    transition:
+      transform 0.22s var(--sb-ease),
+      border-color 0.2s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .sb-eco-grid article:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--sb-orange) 45%, transparent);
+    box-shadow: 0 18px 36px -24px rgb(241 81 27 / 0.45);
+  }
+
+  .sb-eco-grid h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--sb-ink);
+  }
+
+  .sb-eco-grid p {
+    flex: 1;
+    margin: 0;
+    color: var(--sb-muted);
+  }
+
+  .sb-eco-grid a {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--sb-orange-deep);
+  }
+
+  /* CTA band */
+  .sb-cta-band {
+    padding-block: 4.5rem;
+    background: var(--sb-cta-band-bg);
+    color: #fff;
+  }
+
+  .sb-cta-band h2 {
+    color: #fff;
+  }
+
+  .sb-cta-band p {
+    max-width: 36rem;
+    margin: 0 0 1.75rem;
+    font-size: 1.1rem;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  @media (min-width: 50rem) {
+    .sb-steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .sb-eco-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .sb-band__split {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3.5rem;
+    }
+  }
+</style>
