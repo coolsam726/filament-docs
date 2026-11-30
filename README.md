@@ -37,8 +37,10 @@ registered under Starlight `plugins` in `astro.config.mjs`. It injects theme CSS
 the `Header`, `PageFrame`, `Pagination`, `SiteTitle`, `ThemeSelect`, and `TwoColumnContent`
 slots — do not override those in this repo.
 
-Brand banners live at `public/almasix-banner-{light,dark}.svg` (served for the site title)
-and matching copies under `src/assets/` for Starlight’s `logo` config.
+Brand banners: theme `SiteTitle` serves `public/almasix-banner-{light,dark}.svg`
+(hardcoded filenames). Those files are Savannabits wordmarks (same asset for light/dark;
+source: `public/savannabits_banner_1600x400.svg`). Starlight `logo` points at
+`src/assets/savannabits-banner.svg`.
 
 ## Project layout
 
@@ -50,7 +52,8 @@ src/components/PluginIndex.astro  Plugin cards on the home page
 src/content/docs/index.mdx  Home page (/)
 src/content/docs/<slug>/    One directory per plugin → /<slug>/...
 src/styles/savannabits.css  Site-only styles (plugin index); theme owns palette
-public/almasix-banner-*.svg Almasix wordmarks for the themed site title
+public/almasix-banner-*.svg Savannabits wordmarks (theme SiteTitle paths)
+public/savannabits_*.svg    Source Savannabits banner + badge SVGs
 public/_headers             Cloudflare Pages response headers (asset caching)
 public/_redirects           Cloudflare Pages redirects (short aliases)
 wrangler.toml               Cloudflare Workers Static Assets config (`dist/`)

@@ -15,9 +15,9 @@ export default defineConfig({
       title: 'Savannabits Filament',
       description: 'Documentation for Filament plugins by Savannabits (coolsam).',
       logo: {
-        light: './src/assets/almasix-banner-light.svg',
-        dark: './src/assets/almasix-banner-dark.svg',
-        alt: 'Almasix',
+        light: './src/assets/savannabits-banner.svg',
+        dark: './src/assets/savannabits-banner.svg',
+        alt: 'Savannabits',
         replacesTitle: true,
       },
       favicon: '/favicon.svg',
