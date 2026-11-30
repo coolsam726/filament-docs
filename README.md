@@ -37,22 +37,26 @@ registered under Starlight `plugins` in `astro.config.mjs`. It injects theme CSS
 the `Header`, `PageFrame`, `Pagination`, `SiteTitle`, `ThemeSelect`, and `TwoColumnContent`
 slots — do not override those in this repo.
 
-Brand banners: theme `SiteTitle` serves `public/almasix-banner-{light,dark}.svg`
-(hardcoded filenames). Those files are Savannabits wordmarks (same asset for light/dark;
-source: `public/savannabits_banner_1600x400.svg`). Starlight `logo` points at
-`src/assets/savannabits-banner.svg`.
+Header: `src/components/SiteTitle.astro` replaces the theme’s `SiteTitle` (which links to
+almasix.com). It renders `public/savannabits-wordmark.svg` — the banner cropped to its
+artwork — plus the FILAMENT label, both linking to `https://filament.savannabits.com/`.
+Starlight `logo` still points at `src/assets/savannabits-banner.svg` (social / fallback).
 
 ## Project layout
 
 ```
 astro.config.mjs            Starlight + almasix theme; sidebar from src/plugins.mjs
-src/plugins.mjs             Plugin registry (slug, name, package, description, repo)
+src/plugins.mjs             Plugin registry (slug, name, package, description, Anystack URLs)
 src/route-middleware.ts     Scopes sidebar + prev/next links to the current plugin
-src/components/PluginIndex.astro  Plugin cards on the home page
+src/components/SiteTitle.astro    Header wordmark + FILAMENT label
+src/components/HomeHero.astro     Home hero (Starlight `Hero` override) + install terminal
+src/components/HomeSections.astro Home sections below the hero (after almasix.com)
+src/components/ThemePreview.astro Theme-cycling Filament panel mock
+src/components/PluginIndex.astro  Plugin list on the home page
 src/content/docs/index.mdx  Home page (/)
 src/content/docs/<slug>/    One directory per plugin → /<slug>/...
 src/styles/savannabits.css  Site-only styles (plugin index); theme owns palette
-public/almasix-banner-*.svg Savannabits wordmarks (theme SiteTitle paths)
+public/savannabits-wordmark.svg  Cropped Savannabits wordmark (header + hero)
 public/savannabits_*.svg    Source Savannabits banner + badge SVGs
 public/_headers             Cloudflare Pages response headers (asset caching)
 public/_redirects           Cloudflare Pages redirects (short aliases)
@@ -66,10 +70,11 @@ wrangler.toml               Cloudflare Workers Static Assets config (`dist/`)
    ```js
    {
      slug: 'filament-something',          // URL segment + content directory
-     name: 'Filament Something',          // sidebar group label + card title
+     name: 'Filament Something',          // sidebar group label + home list title
      package: 'coolsam/filament-something',
      description: 'One-line summary for the home page.',
-     repository: 'https://github.com/coolsam726/filament-something',
+     purchaseUrl: anystack('filament-something').checkoutUrl, // paid plugins
+     // repository: 'https://github.com/…', // free / public plugins only
      status: 'beta',                      // optional badge
      filament: 'v4 / v5',                 // optional badge
    },
