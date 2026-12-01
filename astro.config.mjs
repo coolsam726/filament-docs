@@ -29,6 +29,8 @@ export default defineConfig({
         // updatePickers, which left the theme button empty. Keep toggle always visible.
         ThemeSelect: './src/components/ThemeSelect.astro',
         Header: './src/components/Header.astro',
+        // Patched image zoom (Esc / backdrop re-entrancy); replaces starlight-image-zoom’s override.
+        MarkdownContent: './src/components/MarkdownContent.astro',
       },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/coolsam726' },
