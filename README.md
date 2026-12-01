@@ -59,8 +59,8 @@ src/components/HomeSections.astro Home sections below the hero
 src/components/PluginIndex.astro  Clickable plugin cards on the home page
 src/content/docs/index.mdx  Home page (/)
 src/content/docs/<slug>/    One directory per plugin → /<slug>/...
-src/styles/savannabits.css  Site-only styles (plugin cards); theme owns palette
-public/images/<slug>/       Plugin screenshots referenced from docs
+src/styles/savannabits.css  Site-only styles (plugin cards, screenshot zoom); theme owns palette
+public/images/<slug>/       Plugin screenshots referenced from docs (click-to-zoom via starlight-image-zoom)
 public/savannabits-wordmark.svg  Cropped Savannabits wordmark (header + hero)
 public/savannabits_*.svg    Source Savannabits banner + badge SVGs
 public/_headers             Cloudflare Pages response headers (asset caching)

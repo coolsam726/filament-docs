@@ -31,14 +31,22 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
 		</div>
 
 		<figure class="sb-hero__preview">
-			<img
-				src="/images/filament-chrome/light-dark-split.png"
-				alt="Filament Chrome panel in light and dark modes"
-				width="1600"
-				height="900"
-				loading="eager"
-				decoding="async"
-			/>
+			{/* Manual zoomable wrap — hero sits outside Markdown rehype; ImageZoom still mounts via MarkdownContent. */}
+			<starlight-image-zoom-zoomable>
+				<img
+					src="/images/filament-chrome/light-dark-split.png"
+					alt="Filament Chrome panel in light and dark modes"
+					width="1600"
+					height="900"
+					loading="eager"
+					decoding="async"
+				/>
+				<button type="button" class="starlight-image-zoom-control" aria-label="Zoom image: Filament Chrome panel in light and dark modes">
+					<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+						<use href="#starlight-image-zoom-icon-zoom"></use>
+					</svg>
+				</button>
+			</starlight-image-zoom-zoomable>
 			<figcaption>Filament Chrome — themes that own the panel chrome.</figcaption>
 		</figure>
 	</div>
@@ -125,6 +133,11 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
 		animation: sb-rise 0.95s var(--sb-ease) 0.18s both;
 	}
 
+	.sb-hero__preview :global(starlight-image-zoom-zoomable) {
+		display: block;
+		width: 100%;
+	}
+
 	.sb-hero__preview img {
 		display: block;
 		width: 100%;
@@ -133,6 +146,7 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
 		border: 1px solid var(--sb-line-strong);
 		box-shadow: 0 28px 60px -34px rgb(28 20 17 / 0.55);
 		background: var(--sb-paper);
+		cursor: zoom-in;
 	}
 
 	.sb-hero__preview figcaption {

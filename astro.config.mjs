@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import almasixTheme from '@almasix/starlight-theme';
+import starlightImageZoom from 'starlight-image-zoom';
 import { plugins } from './src/plugins.mjs';
 
 export default defineConfig({
@@ -38,6 +39,8 @@ export default defineConfig({
           product: 'Filament',
           hubUrl: 'https://filament.savannabits.com',
         }),
+        // Click-to-zoom lightbox for Markdown/MDX screenshots (<dialog>, Esc / backdrop).
+        starlightImageZoom(),
       ],
       // Site-specific CSS only — theme CSS is injected by @almasix/starlight-theme.
       customCss: ['./src/styles/savannabits.css'],
