@@ -65,7 +65,10 @@ wrangler.toml               Cloudflare Workers Static Assets config (`dist/`)
 
 ## Distribution channels
 
-Not every plugin uses Privato. Match `license` to the install channel:
+Every plugin published today, including Filament Chrome, is `'open-source'` and installs from
+public Packagist. The `'premium'` (Privato) channel is kept for future paid plugins only; the
+home page hides its Premium sections while no premium plugin is registered. Match `license`
+to the install channel:
 
 | `license` | Buy / source | Install |
 |-----------|--------------|---------|

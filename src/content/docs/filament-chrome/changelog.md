@@ -6,17 +6,19 @@ sidebar:
 ---
 
 The authoritative changelog is `CHANGELOG.md`, shipped inside the package. Releases are
-published to the private Composer registry on Privato; there is no tagged release yet.
+tagged on [GitHub](https://github.com/coolsam726/filament-chrome/releases) and published to
+[Packagist](https://packagist.org/packages/coolsam/filament-chrome); there is no tagged
+release yet.
 
 ## Unreleased
 
-### Changed — licensing
+### Changed — licensing and distribution
 
-- Filament Chrome is now a paid, commercial plugin (Single Project / Unlimited Projects
-  tiers), sold through [Privato](https://coolsam.privato.pub/portal/filament-chrome/checkout) and
-  installed from the private Composer registry `coolsam.privato.pub` with your purchase
-  email and license key. See [Installation](/filament-chrome/installation/) and
-  [License](/filament-chrome/license/).
+- Filament Chrome stays free and open source under the [MIT license](/filament-chrome/license/).
+  The short-lived commercial license and private-registry distribution were withdrawn before
+  any release.
+- Install from public Packagist with `composer require coolsam/filament-chrome` — no extra
+  repository, credentials or license key. See [Installation](/filament-chrome/installation/).
 
 ### Added
 

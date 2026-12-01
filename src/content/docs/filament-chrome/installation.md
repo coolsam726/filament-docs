@@ -1,60 +1,18 @@
 ---
 title: Installation
-description: Buy Filament Chrome on Privato, then install coolsam/filament-chrome from the private Savannabits Composer registry.
+description: Install coolsam/filament-chrome from Packagist, publish its assets and register the plugin on a panel.
 sidebar:
   order: 1
 ---
 
-:::note[Premium plugin]
-Filament Chrome is a paid plugin sold through [Privato](https://privato.pub). It is **not**
-on public Packagist, and its GitHub repository is not an install source.
-[Buy a license](https://coolsam.privato.pub/portal/filament-chrome/checkout) — Privato emails you a
-**license key**, which is also listed in the
-[customer portal](https://coolsam.privato.pub/portal). See
-[License](/filament-chrome/license/) for the tiers.
-:::
-## 1. Add the private repository
-
-Premium Savannabits plugins (including Filament Chrome) share the same Privato registry,
-`https://coolsam.privato.pub/composer`. Open source plugins are not on this registry — they
-install from public Packagist with a normal `composer require`.
-
-```bash
-composer config repositories.coolsam composer https://coolsam.privato.pub/composer
-```
-
-This adds the repository to your app’s `composer.json`:
-
-```json
-{
-  "repositories": {
-    "coolsam": {
-      "type": "composer",
-      "url": "https://coolsam.privato.pub/composer"
-    }
-  }
-}
-```
-
-## 2. Authenticate with your license key
-
-Privato uses HTTP basic auth on the registry host. The **username** is the email address you
-purchased with and the **password** is your **license key**:
-
-```bash
-composer config --auth http-basic.coolsam.privato.pub "you@example.com" "YOUR-LICENSE-KEY"
-```
-
-This writes an `auth.json` next to your `composer.json`. Add `--global` to store the
-credentials in Composer’s home directory for every project on the machine instead.
-
-:::danger[Never commit `auth.json`]
-Add `auth.json` to `.gitignore`. Your license key is a credential — sharing it breaks the
-license terms. If a key leaks, roll a new one from the
-[customer portal](https://coolsam.privato.pub/portal); the old key stops working immediately.
+:::note[Open source]
+Filament Chrome is free and open source under the [MIT license](/filament-chrome/license/).
+It installs from public [Packagist](https://packagist.org/packages/coolsam/filament-chrome)
+with no extra Composer repository, credentials or license key. The source is on
+[GitHub](https://github.com/coolsam726/filament-chrome).
 :::
 
-## 3. Require the package
+## 1. Require the package
 
 ```bash
 composer require coolsam/filament-chrome
@@ -62,7 +20,7 @@ composer require coolsam/filament-chrome
 
 The service provider is auto-discovered.
 
-## 4. Publish assets
+## 2. Publish assets
 
 The plugin ships its CSS (base `chrome.css` plus one pack per theme) and `chrome-nav.js` as
 Filament assets. Publish them with Filament’s asset command — and again after every package
@@ -75,7 +33,7 @@ php artisan filament:assets
 Assets are registered **loaded on request**: every pack is published, but only panels that
 register `FilamentChromePlugin` link them. Other panels in the same app are unaffected.
 
-## 5. Register the plugin
+## 3. Register the plugin
 
 Add the plugin to a panel provider:
 
@@ -98,28 +56,17 @@ Continue with [Plugin setup](/filament-chrome/plugin-setup/) for the full fluent
 
 ## CI and deployments
 
-Provide the same credentials without committing them through the `COMPOSER_AUTH` environment
-variable (a GitHub Actions secret, Laravel Cloud / Forge environment variable, etc.):
+Nothing extra is needed: `composer install` resolves the package from Packagist like any
+other dependency, so CI, Laravel Cloud and Forge deployments need no `auth.json` or
+`COMPOSER_AUTH` for Filament Chrome. Add `php artisan filament:assets` to your deploy script
+(or commit the published assets) so new releases’ CSS and JS are served.
+
+## Updating
 
 ```bash
-export COMPOSER_AUTH='{"http-basic":{"coolsam.privato.pub":{"username":"you@example.com","password":"YOUR-LICENSE-KEY"}}}'
-composer install --no-dev --prefer-dist
+composer update coolsam/filament-chrome
+php artisan filament:assets
 ```
 
-In GitHub Actions, store the JSON as a secret and expose it to the install step:
-
-```yaml
-- name: Install dependencies
-  run: composer install --no-interaction --prefer-dist
-  env:
-    COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-```
-
-On Laravel Forge you can instead add the credentials under the server’s **Composer Package
-Authentication** settings for `coolsam.privato.pub`.
-
-## Renewals and updates
-
-Licenses include one year of updates. When it ends, Composer can still install every release
-published during that year, but not later ones. Renew to receive new releases again; your
-licenses and receipts are in the [customer portal](https://coolsam.privato.pub/portal).
+Release notes are on the [Changelog](/filament-chrome/changelog/) and the package’s
+[GitHub releases](https://github.com/coolsam726/filament-chrome/releases).

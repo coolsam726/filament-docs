@@ -33,7 +33,7 @@
 /**
  * Privato team slug for Savannabits **premium** plugins (`coolsam.privato.pub`).
  * One team registry, customer portal and checkout host serve every paid plugin.
- * Open-source plugins do not use this host.
+ * Open-source plugins (currently every registered plugin) do not use this host.
  */
 const privatoTeam = 'coolsam';
 
@@ -51,7 +51,7 @@ export const plugins = [
     slug: 'filament-chrome',
     name: 'Filament Chrome',
     package: 'coolsam/filament-chrome',
-    license: 'premium',
+    license: 'open-source',
     description:
       'Make Filament’s chrome yours. Themes own the look; navigation modes own the layout.',
     highlights: [
@@ -59,7 +59,7 @@ export const plugins = [
       'Side, Top, App and App Inverse navigation',
       'Optional per-user theme switcher',
     ],
-    purchaseUrl: privato.checkoutUrl('filament-chrome'),
+    repository: 'https://github.com/coolsam726/filament-chrome',
     filament: 'v4 / v5',
   },
 ];

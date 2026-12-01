@@ -6,6 +6,9 @@ import {
 } from '../plugins.mjs';
 import PluginIndex from './PluginIndex.astro';
 import ThemePreview from './ThemePreview.astro';
+
+const hasPremium = premiumPlugins.length > 0;
+const quickStartPlugin = openSourcePlugins.find((plugin) => plugin.slug === 'filament-chrome');
 ---
 
 <div class="sb-home not-content">
@@ -13,33 +16,36 @@ import ThemePreview from './ThemePreview.astro';
     <div class="sb-wrap">
       <h2 id="plugins-heading" data-reveal-child style="--i: 0">The plugins.</h2>
       <p class="sb-lead" data-reveal-child style="--i: 1">
-        A growing catalog of FilamentPHP plugins from Savannabits — most will be open source on
-        Packagist; premium tools install from the Privato Composer registry when the problem
-        warrants a commercial product. Every entry has docs on this site.
+        A growing catalog of FilamentPHP plugins from Savannabits, open source on Packagist and
+        documented on this site.
       </p>
 
       <div class="sb-catalog" data-reveal-child style="--i: 2">
-        <section class="sb-catalog__group" id="premium" aria-labelledby="premium-heading">
-          <div class="sb-catalog__head">
-            <h3 id="premium-heading">Premium</h3>
-            <p>
-              Buy on Privato, then <code>composer require</code> from
-              <code>coolsam.privato.pub/composer</code> with your license key.
-            </p>
-          </div>
-          <PluginIndex plugins={premiumPlugins} />
-        </section>
-
         <section class="sb-catalog__group" id="open-source" aria-labelledby="oss-heading">
           <div class="sb-catalog__head">
             <h3 id="oss-heading">Open source</h3>
             <p>
               Install from public Packagist — plain <code>composer require vendor/package</code>, no
-              private registry. We’re big on OSS; more plugins will land here first.
+              private registry or license key. We’re big on OSS; more plugins will land here first.
             </p>
           </div>
           <PluginIndex plugins={openSourcePlugins} />
         </section>
+
+        {
+          hasPremium && (
+            <section class="sb-catalog__group" id="premium" aria-labelledby="premium-heading">
+              <div class="sb-catalog__head">
+                <h3 id="premium-heading">Premium</h3>
+                <p>
+                  Buy on Privato, then <code>composer require</code> from
+                  <code>{privato.host}/composer</code> with your license key.
+                </p>
+              </div>
+              <PluginIndex plugins={premiumPlugins} />
+            </section>
+          )
+        }
       </div>
     </div>
   </section>
@@ -49,10 +55,9 @@ import ThemePreview from './ThemePreview.astro';
       <div data-reveal-child style="--i: 0">
         <h2 id="promise-heading">Built for panels people actually use.</h2>
         <p>
-          Whether a plugin is open source or premium, the bar is the same: thoughtful Filament UX,
-          APIs that stay out of your way, and documentation you can trust. Premium products like
-          Filament Chrome go deeper on panel chrome — themes and navigation modes that own the shell
-          without fighting Filament’s hooks.
+          Every plugin is held to the same bar: thoughtful Filament UX, APIs that stay out of your
+          way, and documentation you can trust. Filament Chrome goes deep on panel chrome — themes
+          and navigation modes that own the shell without fighting Filament’s hooks.
         </p>
       </div>
       <div data-reveal-child style="--i: 1">
@@ -63,39 +68,13 @@ import ThemePreview from './ThemePreview.astro';
 
   <section class="sb-section sb-section--muted" id="install" aria-labelledby="start-heading" data-reveal>
     <div class="sb-wrap">
-      <h2 id="start-heading" data-reveal-child style="--i: 0">Install the way the license expects.</h2>
+      <h2 id="start-heading" data-reveal-child style="--i: 0">Install from Packagist.</h2>
       <p class="sb-lead" data-reveal-child style="--i: 1">
-        Premium plugins authenticate against Privato’s Composer registry. Open source plugins
-        install from Packagist like any other package. Use the hero walkthrough to switch between
-        products, or jump into each plugin’s docs.
+        Open source plugins install from Packagist like any other package. Use the hero
+        walkthrough to switch between products, or jump into each plugin’s docs.
       </p>
       <div class="sb-install-grid">
         <article data-reveal-child style="--i: 2">
-          <p class="sb-install-grid__label">Premium</p>
-          <h3>Privato + Composer</h3>
-          <ol class="sb-steps sb-steps--stack">
-            <li>
-              <strong>Buy a license</strong>
-              <code>{privato.host}/portal/…/checkout</code>
-            </li>
-            <li>
-              <strong>Add the registry and key</strong>
-              <code>composer config --auth http-basic.{privato.host} you@example.com YOUR-LICENSE-KEY</code>
-            </li>
-            <li>
-              <strong>Require the package</strong>
-              <code>composer require vendor/package</code>
-            </li>
-          </ol>
-          {
-            premiumPlugins[0] && (
-              <a class="sb-button sb-button--primary" href={`/${premiumPlugins[0].slug}/installation/`}>
-                Premium install guide →
-              </a>
-            )
-          }
-        </article>
-        <article data-reveal-child style="--i: 3">
           <p class="sb-install-grid__label">Open source</p>
           <h3>Packagist / GitHub</h3>
           <ol class="sb-steps sb-steps--stack">
@@ -126,6 +105,55 @@ import ThemePreview from './ThemePreview.astro';
             )
           }
         </article>
+        {
+          hasPremium ? (
+            <article data-reveal-child style="--i: 3">
+              <p class="sb-install-grid__label">Premium</p>
+              <h3>Privato + Composer</h3>
+              <ol class="sb-steps sb-steps--stack">
+                <li>
+                  <strong>Buy a license</strong>
+                  <code>{privato.host}/portal/…/checkout</code>
+                </li>
+                <li>
+                  <strong>Add the registry and key</strong>
+                  <code>composer config --auth http-basic.{privato.host} you@example.com YOUR-LICENSE-KEY</code>
+                </li>
+                <li>
+                  <strong>Require the package</strong>
+                  <code>composer require vendor/package</code>
+                </li>
+              </ol>
+              <a class="sb-button sb-button--primary" href={`/${premiumPlugins[0].slug}/installation/`}>
+                Premium install guide →
+              </a>
+            </article>
+          ) : (
+            quickStartPlugin && (
+              <article data-reveal-child style="--i: 3">
+                <p class="sb-install-grid__label">Quick start</p>
+                <h3>{quickStartPlugin.name}</h3>
+                <ol class="sb-steps sb-steps--stack">
+                  <li>
+                    <strong>Require from Packagist</strong>
+                    <code>composer require {quickStartPlugin.package}</code>
+                  </li>
+                  <li>
+                    <strong>Publish assets</strong>
+                    <code>php artisan filament:assets</code>
+                  </li>
+                  <li>
+                    <strong>Register the plugin</strong>
+                    <code>-&gt;plugin(FilamentChromePlugin::make())</code>
+                  </li>
+                </ol>
+                <a class="sb-button sb-button--primary" href={`/${quickStartPlugin.slug}/installation/`}>
+                  Installation guide →
+                </a>
+              </article>
+            )
+          )
+        }
       </div>
     </div>
   </section>
@@ -144,20 +172,29 @@ import ThemePreview from './ThemePreview.astro';
         </article>
         <article data-reveal-child style="--i: 3">
           <h3>Licenses</h3>
-          <p>Premium plugins use Single Project or Unlimited Projects licenses via Privato.</p>
-          <a href="/filament-chrome/license/">Example license terms →</a>
+          <p>Open source plugins are MIT-licensed; each plugin’s license page has the details.</p>
+          <a href="/filament-chrome/license/">Filament Chrome license →</a>
         </article>
+        {
+          hasPremium && (
+            <article data-reveal-child style="--i: 4">
+              <h3>Customer portal</h3>
+              <p>
+                For premium licenses: keys, receipts, releases and key rotation — magic-link sign-in.
+                Open source plugins skip this and use Packagist.
+              </p>
+              <a href={privato.portalUrl}>Open the customer portal →</a>
+            </article>
+          )
+        }
         <article data-reveal-child style="--i: 4">
-          <h3>Customer portal</h3>
-          <p>
-            For premium licenses: keys, receipts, releases and key rotation — magic-link sign-in.
-            Open source plugins skip this and use Packagist.
-          </p>
-          <a href={privato.portalUrl}>Open the customer portal →</a>
+          <h3>Source</h3>
+          <p>Code, issues and pull requests live on GitHub. Contributions are welcome.</p>
+          <a href="https://github.com/coolsam726">github.com/coolsam726 →</a>
         </article>
         <article data-reveal-child style="--i: 5">
           <h3>Support</h3>
-          <p>Licensing or product questions go straight to the author.</p>
+          <p>Product questions go straight to the author.</p>
           <a href="mailto:maosa.sam@gmail.com">maosa.sam@gmail.com →</a>
         </article>
       </div>
@@ -167,13 +204,10 @@ import ThemePreview from './ThemePreview.astro';
   <section class="sb-cta-band" aria-labelledby="cta-heading" data-reveal>
     <div class="sb-wrap sb-cta-band__inner" data-reveal-child style="--i: 0">
       <h2 id="cta-heading">Find the right plugin for your panel.</h2>
-      <p>
-        Jump to premium products when you need licensed tooling, or follow the open source track as
-        the catalog grows.
-      </p>
+      <p>Browse the open source catalog and follow along as it grows.</p>
       <div class="sb-cta-row">
-        <a class="sb-button sb-button--light" href="/#premium">Premium plugins</a>
-        <a class="sb-button sb-button--on-dark" href="/#open-source">Open source</a>
+        <a class="sb-button sb-button--light" href="/#open-source">Open source plugins</a>
+        {hasPremium && <a class="sb-button sb-button--on-dark" href="/#premium">Premium plugins</a>}
       </div>
     </div>
   </section>
