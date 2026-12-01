@@ -200,3 +200,53 @@ a.sb-button--on-dark:hover {
 .sl-markdown-content table img {
   box-shadow: none;
 }
+
+/* Image zoom (starlight-image-zoom): keep gallery cards tidy + Savannabits backdrop. */
+:root {
+  --starlight-image-zoom-backdrop-bg: color-mix(in srgb, var(--sb-paper) 82%, #000 18%);
+  --starlight-image-zoom-animation-duration: 280ms;
+}
+
+:root[data-theme='light'] {
+  --starlight-image-zoom-backdrop-bg: color-mix(in srgb, var(--sb-paper) 55%, #1c1411 45%);
+}
+
+.sl-markdown-content starlight-image-zoom-zoomable {
+  display: block;
+  width: 100%;
+}
+
+.sl-markdown-content table starlight-image-zoom-zoomable {
+  margin: 0;
+}
+
+.sl-markdown-content starlight-image-zoom-zoomable > img {
+  transition:
+    transform 0.22s var(--sb-ease),
+    box-shadow 0.22s ease;
+}
+
+.sl-markdown-content starlight-image-zoom-zoomable > img:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 44px -28px rgb(28 20 17 / 0.55);
+}
+
+.sl-markdown-content table starlight-image-zoom-zoomable > img:hover {
+  box-shadow: none;
+}
+
+.starlight-image-zoom-control {
+  border-color: var(--sb-line-strong);
+  color: var(--sb-ink);
+  box-shadow: 0 10px 24px -16px rgb(28 20 17 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-markdown-content starlight-image-zoom-zoomable > img {
+    transition: none;
+  }
+
+  .sl-markdown-content starlight-image-zoom-zoomable > img:hover {
+    transform: none;
+  }
+}
