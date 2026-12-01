@@ -189,3 +189,14 @@ a.sb-button--on-dark:hover {
 .sb-buy-link:hover {
   background: #c43a0f;
 }
+
+/* Screenshots in plugin docs. */
+.sl-markdown-content img:not(.sb-site-title img) {
+  border-radius: 0.75rem;
+  border: 1px solid var(--sb-line-strong);
+  box-shadow: 0 18px 40px -30px rgb(28 20 17 / 0.45);
+}
+
+.sl-markdown-content table img {
+  box-shadow: none;
+}

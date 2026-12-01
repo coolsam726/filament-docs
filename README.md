@@ -38,9 +38,12 @@ the `Header`, `PageFrame`, `Pagination`, `SiteTitle`, `ThemeSelect`, and `TwoCol
 slots — do not override those in this repo.
 
 Header: `src/components/SiteTitle.astro` replaces the theme’s `SiteTitle` (which links to
-almasix.com). It renders `public/savannabits-wordmark.svg` — the banner cropped to its
-artwork — plus the FILAMENT label, both linking to `https://filament.savannabits.com/`.
-Starlight `logo` still points at `src/assets/savannabits-banner.svg` (social / fallback).
+almasix.com). It renders `public/savannabits-wordmark.svg` plus a product label — `FILAMENT`
+on the hub, or the current plugin name (e.g. `FILAMENT CHROME`) inside that plugin’s docs.
+`ThemeSelect` and `Header` are also overridden so the light/dark toggle works with
+Starlight 0.43+ (almasix’s cycle button still expects the removed `#theme-icons` API) and
+stays visible on mobile / splash pages. Starlight `logo` still points at
+`src/assets/savannabits-banner.svg` (social / fallback).
 
 ## Project layout
 
@@ -48,14 +51,16 @@ Starlight `logo` still points at `src/assets/savannabits-banner.svg` (social / f
 astro.config.mjs            Starlight + almasix theme; sidebar from src/plugins.mjs
 src/plugins.mjs             Plugin registry (slug, name, package, license; Privato vs Packagist)
 src/route-middleware.ts     Scopes sidebar + prev/next links to the current plugin
-src/components/SiteTitle.astro    Header wordmark + FILAMENT label
-src/components/HomeHero.astro     Home hero (Starlight `Hero` override) + install terminal
-src/components/HomeSections.astro Home sections below the hero (after almasix.com)
-src/components/ThemePreview.astro Theme-cycling Filament panel mock
-src/components/PluginIndex.astro  Plugin list on the home page
+src/components/SiteTitle.astro    Header wordmark + hub/plugin product label
+src/components/ThemeSelect.astro  Light/dark/auto cycle (Starlight 0.43-compatible)
+src/components/Header.astro       Theme toggle always visible; GitHub chip desktop-only
+src/components/HomeHero.astro     Home hero (Starlight `Hero` override) + screenshot
+src/components/HomeSections.astro Home sections below the hero
+src/components/PluginIndex.astro  Clickable plugin cards on the home page
 src/content/docs/index.mdx  Home page (/)
 src/content/docs/<slug>/    One directory per plugin → /<slug>/...
-src/styles/savannabits.css  Site-only styles (plugin index); theme owns palette
+src/styles/savannabits.css  Site-only styles (plugin cards); theme owns palette
+public/images/<slug>/       Plugin screenshots referenced from docs
 public/savannabits-wordmark.svg  Cropped Savannabits wordmark (header + hero)
 public/savannabits_*.svg    Source Savannabits banner + badge SVGs
 public/_headers             Cloudflare Pages response headers (asset caching)

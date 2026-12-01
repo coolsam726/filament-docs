@@ -10,6 +10,8 @@ sidebar:
 `Coolsam\FilamentChrome\Enums\NavigationType` decides where each navigation level lives.
 Filament’s native depth stays **three levels** (group → item → child).
 
+![Sidebar navigation with treelines](/images/filament-chrome/sidebar.png)
+
 | Type | Level 1 | Levels 2–3 |
 |------|---------|------------|
 | `NavigationType::Side` | Sidebar | Sidebar |

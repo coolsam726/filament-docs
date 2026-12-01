@@ -1,194 +1,273 @@
 ---
 /**
- * Plugin catalog rows. Pass `plugins` to scope (premium / open source); omit for the full list.
+ * Clickable plugin cards for the landing catalog.
+ * Pass `plugins` to scope (premium / open source); omit for the full list.
  */
 import {
-  checkoutUrlFor,
-  isOpenSource,
-  isPremium,
-  licenseLabel,
-  packagistUrlFor,
-  plugins as allPlugins,
+	checkoutUrlFor,
+	isOpenSource,
+	isPremium,
+	licenseLabel,
+	packagistUrlFor,
+	plugins as allPlugins,
 } from '../plugins.mjs';
 
 const { plugins = allPlugins } = Astro.props;
 ---
 
 {
-  plugins.length > 0 ? (
-    <ul class="sb-plugin-list">
-      {plugins.map((plugin, index) => {
-        const checkoutUrl = checkoutUrlFor(plugin);
-        const packagistUrl = packagistUrlFor(plugin);
+	plugins.length > 0 ? (
+		<ul class="sb-plugin-cards">
+			{plugins.map((plugin, index) => {
+				const checkoutUrl = checkoutUrlFor(plugin);
+				const packagistUrl = packagistUrlFor(plugin);
+				const docsHref = `/${plugin.slug}/`;
 
-        return (
-          <li data-reveal-child style={{ '--i': index + 2 }}>
-            <div class="sb-plugin-list__name">
-              <a href={`/${plugin.slug}/`}>{plugin.name}</a>
-              <span
-                class:list={[
-                  'sb-plugin-list__badge',
-                  isPremium(plugin) ? 'sb-plugin-list__badge--premium' : 'sb-plugin-list__badge--oss',
-                ]}
-              >
-                {licenseLabel(plugin)}
-              </span>
-              {plugin.status && <span class="sb-plugin-list__badge sb-plugin-list__badge--status">{plugin.status}</span>}
-            </div>
-            <div class="sb-plugin-list__role">
-              <p>{plugin.description}</p>
-              <p class="sb-plugin-list__meta">
-                <code>{plugin.package}</code>
-                {plugin.filament && <span>Filament {plugin.filament}</span>}
-                {isPremium(plugin) && <span>Privato Composer registry</span>}
-                {isOpenSource(plugin) && <span>Packagist / GitHub</span>}
-              </p>
-            </div>
-            <div class="sb-plugin-list__links">
-              <a href={`/${plugin.slug}/`}>Docs →</a>
-              {checkoutUrl && <a href={checkoutUrl}>Buy on Privato</a>}
-              {packagistUrl && <a href={packagistUrl}>Packagist</a>}
-              {plugin.repository && <a href={plugin.repository}>Repository</a>}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  ) : (
-    <p class="sb-plugin-empty" data-reveal-child style={{ '--i': 2 }}>
-      No plugins in this category yet — watch this space, or{' '}
-      <a href="mailto:maosa.sam@gmail.com">tell us what you need</a>.
-    </p>
-  )
+				return (
+					<li data-reveal-child style={{ '--i': index + 2 }}>
+						<a class="sb-plugin-card" href={docsHref}>
+							<div class="sb-plugin-card__top">
+								<h3 class="sb-plugin-card__name">{plugin.name}</h3>
+								<span
+									class:list={[
+										'sb-plugin-card__badge',
+										isPremium(plugin) ? 'is-premium' : 'is-oss',
+									]}
+								>
+									{licenseLabel(plugin)}
+								</span>
+								{plugin.status && (
+									<span class="sb-plugin-card__badge is-status">{plugin.status}</span>
+								)}
+							</div>
+							<p class="sb-plugin-card__desc">{plugin.description}</p>
+							{plugin.highlights?.length > 0 && (
+								<ul class="sb-plugin-card__highlights">
+									{plugin.highlights.slice(0, 3).map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
+							)}
+							<p class="sb-plugin-card__meta">
+								<code>{plugin.package}</code>
+								{plugin.filament && <span>Filament {plugin.filament}</span>}
+							</p>
+							<span class="sb-plugin-card__cta">
+								Open docs
+								<span aria-hidden="true">→</span>
+							</span>
+						</a>
+						{(checkoutUrl || packagistUrl || plugin.repository) && (
+							<div class="sb-plugin-card__links">
+								{checkoutUrl && <a href={checkoutUrl}>Buy on Privato</a>}
+								{packagistUrl && <a href={packagistUrl}>Packagist</a>}
+								{plugin.repository && <a href={plugin.repository}>Repository</a>}
+							</div>
+						)}
+					</li>
+				);
+			})}
+		</ul>
+	) : (
+		<p class="sb-plugin-empty" data-reveal-child style={{ '--i': 2 }}>
+			No plugins in this category yet — watch this space, or{' '}
+			<a href="mailto:maosa.sam@gmail.com">tell us what you need</a>.
+		</p>
+	)
 }
 
 <style>
-  .sb-plugin-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--sb-line);
-  }
+	.sb-plugin-cards {
+		display: grid;
+		gap: 1.15rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 
-  .sb-plugin-list li {
-    display: grid;
-    gap: 0.5rem 1.5rem;
-    margin: 0;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--sb-line);
-    align-items: baseline;
-    transition:
-      background 0.25s ease,
-      padding-left 0.25s ease;
-  }
+	.sb-plugin-cards > li {
+		margin: 0;
+		display: grid;
+		gap: 0.65rem;
+	}
 
-  .sb-plugin-list li:hover {
-    background: color-mix(in srgb, var(--sb-orange) 5%, transparent);
-  }
+	.sb-plugin-card {
+		display: grid;
+		gap: 0.85rem;
+		padding: 1.35rem 1.4rem 1.25rem;
+		border: 1px solid var(--sb-line-strong);
+		border-radius: 1rem;
+		background:
+			linear-gradient(
+				165deg,
+				color-mix(in srgb, var(--sb-orange) 8%, var(--sb-paper)) 0%,
+				var(--sb-paper) 42%,
+				var(--sb-cream) 100%
+			);
+		box-shadow: 0 18px 40px -34px rgb(28 20 17 / 0.55);
+		text-decoration: none;
+		color: inherit;
+		transition:
+			transform 0.22s var(--sb-ease),
+			border-color 0.2s ease,
+			box-shadow 0.22s ease;
+	}
 
-  .sb-plugin-list__name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
+	.sb-plugin-card:hover {
+		transform: translateY(-3px);
+		border-color: color-mix(in srgb, var(--sb-orange) 55%, transparent);
+		box-shadow: 0 22px 44px -28px rgb(241 81 27 / 0.45);
+	}
 
-  .sb-plugin-list__name a {
-    font-size: 1.25rem;
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    color: var(--sb-ink);
-    text-decoration: none;
-  }
+	.sb-plugin-card:focus-visible {
+		outline: 2px solid var(--sb-orange);
+		outline-offset: 3px;
+	}
 
-  .sb-plugin-list__badge {
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
+	.sb-plugin-card__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem 0.55rem;
+	}
 
-  .sb-plugin-list__badge--premium {
-    color: var(--sb-orange-deep);
-    background: color-mix(in srgb, var(--sb-orange) 14%, transparent);
-  }
+	.sb-plugin-card__name {
+		margin: 0;
+		font-size: 1.35rem;
+		font-weight: 800;
+		letter-spacing: -0.025em;
+		color: var(--sb-ink);
+	}
 
-  .sb-plugin-list__badge--oss {
-    color: var(--sb-blue);
-    background: color-mix(in srgb, var(--sb-blue) 14%, transparent);
-  }
+	.sb-plugin-card__badge {
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
 
-  .sb-plugin-list__badge--status {
-    color: var(--sb-muted);
-    background: color-mix(in srgb, var(--sb-muted) 16%, transparent);
-  }
+	.sb-plugin-card__badge.is-premium {
+		color: var(--sb-orange-deep);
+		background: color-mix(in srgb, var(--sb-orange) 16%, transparent);
+	}
 
-  .sb-plugin-list__role p {
-    margin: 0;
-    color: var(--sb-muted);
-  }
+	.sb-plugin-card__badge.is-oss {
+		color: var(--sb-blue);
+		background: color-mix(in srgb, var(--sb-blue) 16%, transparent);
+	}
 
-  .sb-plugin-list__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1rem;
-    margin-top: 0.5rem !important;
-    font-size: 0.85rem;
-  }
+	.sb-plugin-card__badge.is-status {
+		color: var(--sb-muted);
+		background: color-mix(in srgb, var(--sb-muted) 16%, transparent);
+	}
 
-  .sb-plugin-list__meta code {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--sb-ink);
-    font-size: inherit;
-  }
+	.sb-plugin-card__desc {
+		margin: 0;
+		max-width: 40rem;
+		font-size: 1.02rem;
+		line-height: 1.5;
+		color: var(--sb-muted);
+	}
 
-  .sb-plugin-list__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-  }
+	.sb-plugin-card__highlights {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 0.35rem;
+		color: var(--sb-ink-soft);
+		font-size: 0.92rem;
+	}
 
-  .sb-plugin-list__links a {
-    font-weight: 600;
-    white-space: nowrap;
-    text-decoration: none;
-    color: var(--sb-orange-deep);
-  }
+	.sb-plugin-card__highlights li {
+		display: flex;
+		gap: 0.5rem;
+		align-items: flex-start;
+	}
 
-  .sb-plugin-list__links a:hover {
-    text-decoration: underline;
-  }
+	.sb-plugin-card__highlights li::before {
+		content: '';
+		width: 0.4rem;
+		height: 0.4rem;
+		margin-top: 0.45rem;
+		border-radius: 50%;
+		background: var(--sb-orange);
+		flex: 0 0 auto;
+	}
 
-  .sb-plugin-empty {
-    margin: 0;
-    padding: 1.35rem 1.25rem;
-    border: 1px dashed var(--sb-line-strong);
-    border-radius: 0.65rem;
-    color: var(--sb-muted);
-    background: color-mix(in srgb, var(--sb-paper) 55%, transparent);
-  }
+	.sb-plugin-card__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1rem;
+		margin: 0;
+		font-size: 0.84rem;
+		color: var(--sb-muted);
+	}
 
-  .sb-plugin-empty a {
-    font-weight: 600;
-    color: var(--sb-orange-deep);
-    text-decoration: none;
-  }
+	.sb-plugin-card__meta code {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--sb-ink);
+		font-size: inherit;
+	}
 
-  .sb-plugin-empty a:hover {
-    text-decoration: underline;
-  }
+	.sb-plugin-card__cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: 0.15rem;
+		font-weight: 700;
+		color: var(--sb-orange-deep);
+	}
 
-  @media (min-width: 50rem) {
-    .sb-plugin-list li {
-      grid-template-columns: 14rem 1fr auto;
-    }
+	.sb-plugin-card:hover .sb-plugin-card__cta {
+		color: var(--sb-orange);
+	}
 
-    .sb-plugin-list li:hover {
-      padding-left: 0.5rem;
-    }
-  }
+	.sb-plugin-card__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem 1.1rem;
+		padding-inline: 0.15rem;
+	}
+
+	.sb-plugin-card__links a {
+		font-size: 0.9rem;
+		font-weight: 600;
+		text-decoration: none;
+		color: var(--sb-muted);
+	}
+
+	.sb-plugin-card__links a:hover {
+		color: var(--sb-orange-deep);
+		text-decoration: underline;
+	}
+
+	.sb-plugin-empty {
+		margin: 0;
+		padding: 1.35rem 1.25rem;
+		border: 1px dashed var(--sb-line-strong);
+		border-radius: 0.65rem;
+		color: var(--sb-muted);
+		background: color-mix(in srgb, var(--sb-paper) 55%, transparent);
+	}
+
+	.sb-plugin-empty a {
+		font-weight: 600;
+		color: var(--sb-orange-deep);
+		text-decoration: none;
+	}
+
+	.sb-plugin-empty a:hover {
+		text-decoration: underline;
+	}
+
+	@media (min-width: 50rem) {
+		.sb-plugin-cards {
+			grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+		}
+	}
 </style>
