@@ -1,0 +1,14 @@
+---
+/**
+ * Wraps Starlight Markdown with a patched ImageZoom.
+ *
+ * Upstream `starlight-image-zoom` leaves the source thumbnail `visibility:hidden` when Esc
+ * (or backdrop click) closes the lightbox twice during the unzoom transition — `transitionend`
+ * never fires. Our local ImageZoom guards re-entrant close and restores the thumbnail.
+ */
+import StarlightMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import ImageZoom from './ImageZoom.astro';
+---
+
+<ImageZoom />
+<StarlightMarkdownContent><slot /></StarlightMarkdownContent>

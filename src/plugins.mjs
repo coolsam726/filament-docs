@@ -122,3 +122,40 @@ export function pluginForRoute(routeId) {
 
   return plugins.find((plugin) => plugin.slug === firstSegment);
 }
+
+/**
+ * GitHub `owner/repo` slug for header stats / links.
+ * Prefer an explicit `repository` URL; returns `undefined` when the plugin has no public repo.
+ *
+ * @param {DocumentedPlugin | undefined | null} plugin
+ * @returns {string | undefined}
+ */
+export function githubRepoFor(plugin) {
+  if (!plugin?.repository) {
+    return undefined;
+  }
+
+  const raw = plugin.repository.trim();
+
+  if (/^[\w.-]+\/[\w.-]+$/.test(raw)) {
+    return raw;
+  }
+
+  try {
+    const url = new URL(raw);
+
+    if (!/(^|\.)github\.com$/i.test(url.hostname)) {
+      return undefined;
+    }
+
+    const [owner, repo] = url.pathname.replace(/^\/+|\/+$/g, '').split('/');
+
+    if (owner && repo) {
+      return `${owner}/${repo.replace(/\.git$/i, '')}`;
+    }
+  } catch {
+    return undefined;
+  }
+
+  return undefined;
+}

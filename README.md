@@ -53,7 +53,9 @@ src/plugins.mjs             Plugin registry (slug, name, package, license; Priva
 src/route-middleware.ts     Scopes sidebar + prev/next links to the current plugin
 src/components/SiteTitle.astro    Header wordmark + hub/plugin product label
 src/components/ThemeSelect.astro  Light/dark/auto cycle (Starlight 0.43-compatible)
-src/components/Header.astro       Theme toggle always visible; GitHub chip desktop-only
+src/components/Header.astro       Theme toggle always visible; plugin-aware GitHub chip (desktop)
+src/components/MarkdownContent.astro  Patched starlight-image-zoom (safe Esc / backdrop close)
+src/components/ImageZoom.astro    Local ImageZoom with re-entrant close guard
 src/components/HomeHero.astro     Home hero (Starlight `Hero` override) + screenshot
 src/components/HomeSections.astro Home sections below the hero
 src/components/PluginIndex.astro  Clickable plugin cards on the home page
