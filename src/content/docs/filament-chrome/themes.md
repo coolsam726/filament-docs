@@ -15,6 +15,24 @@ FilamentChromePlugin::make()->theme(MidnightGlassTheme::make());
 
 All themes live in the `Coolsam\FilamentChrome\Themes` namespace.
 
+## Gallery
+
+| Soft Floating | Soft Neumorphic |
+| --- | --- |
+| ![Soft Floating theme](/images/filament-chrome/theme-soft-floating.png) | ![Soft Neumorphic theme](/images/filament-chrome/theme-soft-neumorphic.png) |
+
+| Neo Brutalist | Navy Sidebar |
+| --- | --- |
+| ![Neo Brutalist theme](/images/filament-chrome/theme-neo-brutalist.png) | ![Navy Sidebar theme](/images/filament-chrome/theme-navy-sidebar.png) |
+
+| Warm Forest Editorial | Obsidian |
+| --- | --- |
+| ![Warm Forest Editorial theme](/images/filament-chrome/theme-warm-forest.png) | ![Obsidian theme](/images/filament-chrome/theme-obsidian.png) |
+
+| Shamar | Default |
+| --- | --- |
+| ![Shamar theme](/images/filament-chrome/theme-shamar.png) | ![Default theme](/images/filament-chrome/theme-default.png) |
+
 ## Bundled themes
 
 | Theme | `id()` | `base()` | Look |

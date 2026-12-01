@@ -24,6 +24,10 @@ export default defineConfig({
       components: {
         Hero: './src/components/HomeHero.astro',
         SiteTitle: './src/components/SiteTitle.astro',
+        // Override almasix ThemeSelect/Header: Starlight 0.43 dropped #theme-icons /
+        // updatePickers, which left the theme button empty. Keep toggle always visible.
+        ThemeSelect: './src/components/ThemeSelect.astro',
+        Header: './src/components/Header.astro',
       },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/coolsam726' },

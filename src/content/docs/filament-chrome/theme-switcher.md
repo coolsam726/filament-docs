@@ -8,6 +8,8 @@ sidebar:
 The theme switcher adds a swatch button to the topbar that opens a slide-over aside where
 signed-in users pick a theme, brand colors, and navigation overrides. It is **off by default**.
 
+![Theme switcher theme list](/images/filament-chrome/theme-switcher-themes.png)
+
 ```php
 use Coolsam\FilamentChrome\Themes\MidnightGlassTheme;
 use Coolsam\FilamentChrome\Themes\SoftFloatingTheme;
@@ -66,6 +68,10 @@ Both render only for authenticated users.
 - Four optional color pickers: light primary and accent, dark primary and accent.
 - Optional navigation overrides: navigation type (Side / Top / App / App Inverse),
   side-nav mode (Accordion / Static), and treeline (show / hide).
+
+![Theme switcher color pickers](/images/filament-chrome/theme-switcher-colors.png)
+
+![Theme switcher navigation overrides](/images/filament-chrome/theme-switcher-navigation.png)
 
 Empty colors and **Theme default** navigation options fall back to the plugin config
 (`->primary()`, `->accent()`, `->darkPrimary()`, `->darkAccent()`, `->navigationType()`,

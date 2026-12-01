@@ -1,501 +1,259 @@
 ---
 import {
-  openSourcePlugins,
-  premiumPlugins,
-  privato,
+	openSourcePlugins,
+	premiumPlugins,
+	privato,
 } from '../plugins.mjs';
 import PluginIndex from './PluginIndex.astro';
-import ThemePreview from './ThemePreview.astro';
 
 const hasPremium = premiumPlugins.length > 0;
-const quickStartPlugin = openSourcePlugins.find((plugin) => plugin.slug === 'filament-chrome');
+const featured = openSourcePlugins[0] ?? premiumPlugins[0];
 ---
 
 <div class="sb-home not-content">
-  <section class="sb-section sb-section--plugins" id="plugins" aria-labelledby="plugins-heading" data-reveal>
-    <div class="sb-wrap">
-      <h2 id="plugins-heading" data-reveal-child style="--i: 0">The plugins.</h2>
-      <p class="sb-lead" data-reveal-child style="--i: 1">
-        A growing catalog of FilamentPHP plugins from Savannabits, open source on Packagist and
-        documented on this site.
-      </p>
+	<section class="sb-section sb-section--plugins" id="plugins" aria-labelledby="plugins-heading" data-reveal>
+		<div class="sb-wrap">
+			<h2 id="plugins-heading" data-reveal-child style="--i: 0">Plugins</h2>
+			<p class="sb-lead" data-reveal-child style="--i: 1">
+				Each card opens that plugin’s documentation.
+			</p>
 
-      <div class="sb-catalog" data-reveal-child style="--i: 2">
-        <section class="sb-catalog__group" id="open-source" aria-labelledby="oss-heading">
-          <div class="sb-catalog__head">
-            <h3 id="oss-heading">Open source</h3>
-            <p>
-              Install from public Packagist — plain <code>composer require vendor/package</code>, no
-              private registry or license key. We’re big on OSS; more plugins will land here first.
-            </p>
-          </div>
-          <PluginIndex plugins={openSourcePlugins} />
-        </section>
+			<div class="sb-catalog" data-reveal-child style="--i: 2">
+				{
+					openSourcePlugins.length > 0 && (
+						<section class="sb-catalog__group" id="open-source" aria-labelledby="oss-heading">
+							{hasPremium && (
+								<div class="sb-catalog__head">
+									<h3 id="oss-heading">Open source</h3>
+									<p>Install from Packagist with a plain composer require.</p>
+								</div>
+							)}
+							{!hasPremium && <h3 id="oss-heading" class="sr-only">Open source</h3>}
+							<PluginIndex plugins={openSourcePlugins} />
+						</section>
+					)
+				}
 
-        {
-          hasPremium && (
-            <section class="sb-catalog__group" id="premium" aria-labelledby="premium-heading">
-              <div class="sb-catalog__head">
-                <h3 id="premium-heading">Premium</h3>
-                <p>
-                  Buy on Privato, then <code>composer require</code> from
-                  <code>{privato.host}/composer</code> with your license key.
-                </p>
-              </div>
-              <PluginIndex plugins={premiumPlugins} />
-            </section>
-          )
-        }
-      </div>
-    </div>
-  </section>
+				{
+					hasPremium && (
+						<section class="sb-catalog__group" id="premium" aria-labelledby="premium-heading">
+							<div class="sb-catalog__head">
+								<h3 id="premium-heading">Premium</h3>
+								<p>
+									Buy on Privato, then install from <code>{privato.host}/composer</code>.
+								</p>
+							</div>
+							<PluginIndex plugins={premiumPlugins} />
+						</section>
+					)
+				}
+			</div>
+		</div>
+	</section>
 
-  <section class="sb-band sb-band--ink" aria-labelledby="promise-heading" data-reveal>
-    <div class="sb-wrap sb-band__split">
-      <div data-reveal-child style="--i: 0">
-        <h2 id="promise-heading">Built for panels people actually use.</h2>
-        <p>
-          Every plugin is held to the same bar: thoughtful Filament UX, APIs that stay out of your
-          way, and documentation you can trust. Filament Chrome goes deep on panel chrome — themes
-          and navigation modes that own the shell without fighting Filament’s hooks.
-        </p>
-      </div>
-      <div data-reveal-child style="--i: 1">
-        <ThemePreview />
-      </div>
-    </div>
-  </section>
+	{
+		featured && (
+			<section class="sb-section sb-section--muted" id="install" aria-labelledby="start-heading" data-reveal>
+				<div class="sb-wrap sb-start">
+					<div data-reveal-child style="--i: 0">
+						<h2 id="start-heading">Quick start</h2>
+						<p class="sb-lead">
+							{featured.name} installs from Packagist like any other Composer package.
+						</p>
+					</div>
+					<ol class="sb-steps sb-steps--stack" data-reveal-child style="--i: 1">
+						<li>
+							<strong>Require</strong>
+							<code>composer require {featured.package}</code>
+						</li>
+						<li>
+							<strong>Publish assets</strong>
+							<code>php artisan filament:assets</code>
+						</li>
+						<li>
+							<strong>Register the plugin</strong>
+							<code>Follow the plugin docs for PanelProvider setup</code>
+						</li>
+					</ol>
+					<a
+						class="sb-button sb-button--primary"
+						href={`/${featured.slug}/installation/`}
+						data-reveal-child
+						style="--i: 2"
+					>
+						{featured.name} installation →
+					</a>
+				</div>
+			</section>
+		)
+	}
 
-  <section class="sb-section sb-section--muted" id="install" aria-labelledby="start-heading" data-reveal>
-    <div class="sb-wrap">
-      <h2 id="start-heading" data-reveal-child style="--i: 0">Install from Packagist.</h2>
-      <p class="sb-lead" data-reveal-child style="--i: 1">
-        Open source plugins install from Packagist like any other package. Use the hero
-        walkthrough to switch between products, or jump into each plugin’s docs.
-      </p>
-      <div class="sb-install-grid">
-        <article data-reveal-child style="--i: 2">
-          <p class="sb-install-grid__label">Open source</p>
-          <h3>Packagist / GitHub</h3>
-          <ol class="sb-steps sb-steps--stack">
-            <li>
-              <strong>Require from Packagist</strong>
-              <code>composer require vendor/package</code>
-            </li>
-            <li>
-              <strong>Register the plugin</strong>
-              <code>Follow the plugin’s docs for PanelProvider setup</code>
-            </li>
-            <li>
-              <strong>Ship</strong>
-              <code>php artisan filament:assets</code>
-            </li>
-          </ol>
-          {
-            openSourcePlugins[0] ? (
-              <a class="sb-button sb-button--primary" href={`/${openSourcePlugins[0].slug}/`}>
-                Open source docs →
-              </a>
-            ) : (
-              <p class="sb-install-grid__note">
-                OSS entries will appear in the catalog above as they ship. Prefer building in the
-                open?{' '}
-                <a href="mailto:maosa.sam@gmail.com">Say hello</a>.
-              </p>
-            )
-          }
-        </article>
-        {
-          hasPremium ? (
-            <article data-reveal-child style="--i: 3">
-              <p class="sb-install-grid__label">Premium</p>
-              <h3>Privato + Composer</h3>
-              <ol class="sb-steps sb-steps--stack">
-                <li>
-                  <strong>Buy a license</strong>
-                  <code>{privato.host}/portal/…/checkout</code>
-                </li>
-                <li>
-                  <strong>Add the registry and key</strong>
-                  <code>composer config --auth http-basic.{privato.host} you@example.com YOUR-LICENSE-KEY</code>
-                </li>
-                <li>
-                  <strong>Require the package</strong>
-                  <code>composer require vendor/package</code>
-                </li>
-              </ol>
-              <a class="sb-button sb-button--primary" href={`/${premiumPlugins[0].slug}/installation/`}>
-                Premium install guide →
-              </a>
-            </article>
-          ) : (
-            quickStartPlugin && (
-              <article data-reveal-child style="--i: 3">
-                <p class="sb-install-grid__label">Quick start</p>
-                <h3>{quickStartPlugin.name}</h3>
-                <ol class="sb-steps sb-steps--stack">
-                  <li>
-                    <strong>Require from Packagist</strong>
-                    <code>composer require {quickStartPlugin.package}</code>
-                  </li>
-                  <li>
-                    <strong>Publish assets</strong>
-                    <code>php artisan filament:assets</code>
-                  </li>
-                  <li>
-                    <strong>Register the plugin</strong>
-                    <code>-&gt;plugin(FilamentChromePlugin::make())</code>
-                  </li>
-                </ol>
-                <a class="sb-button sb-button--primary" href={`/${quickStartPlugin.slug}/installation/`}>
-                  Installation guide →
-                </a>
-              </article>
-            )
-          )
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sb-section" aria-labelledby="ecosystem-heading" data-reveal>
-    <div class="sb-wrap">
-      <h2 id="ecosystem-heading" data-reveal-child style="--i: 0">Everything around the plugins.</h2>
-      <p class="sb-lead" data-reveal-child style="--i: 1">
-        Docs, licensing and support in one place — filament.savannabits.com.
-      </p>
-      <div class="sb-eco-grid">
-        <article data-reveal-child style="--i: 2">
-          <h3>Documentation</h3>
-          <p>Per-plugin guides for install, configuration, and day-to-day use.</p>
-          <a href="/#plugins">Browse the catalog →</a>
-        </article>
-        <article data-reveal-child style="--i: 3">
-          <h3>Licenses</h3>
-          <p>Open source plugins are MIT-licensed; each plugin’s license page has the details.</p>
-          <a href="/filament-chrome/license/">Filament Chrome license →</a>
-        </article>
-        {
-          hasPremium && (
-            <article data-reveal-child style="--i: 4">
-              <h3>Customer portal</h3>
-              <p>
-                For premium licenses: keys, receipts, releases and key rotation — magic-link sign-in.
-                Open source plugins skip this and use Packagist.
-              </p>
-              <a href={privato.portalUrl}>Open the customer portal →</a>
-            </article>
-          )
-        }
-        <article data-reveal-child style="--i: 4">
-          <h3>Source</h3>
-          <p>Code, issues and pull requests live on GitHub. Contributions are welcome.</p>
-          <a href="https://github.com/coolsam726">github.com/coolsam726 →</a>
-        </article>
-        <article data-reveal-child style="--i: 5">
-          <h3>Support</h3>
-          <p>Product questions go straight to the author.</p>
-          <a href="mailto:maosa.sam@gmail.com">maosa.sam@gmail.com →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sb-cta-band" aria-labelledby="cta-heading" data-reveal>
-    <div class="sb-wrap sb-cta-band__inner" data-reveal-child style="--i: 0">
-      <h2 id="cta-heading">Find the right plugin for your panel.</h2>
-      <p>Browse the open source catalog and follow along as it grows.</p>
-      <div class="sb-cta-row">
-        <a class="sb-button sb-button--light" href="/#open-source">Open source plugins</a>
-        {hasPremium && <a class="sb-button sb-button--on-dark" href="/#premium">Premium plugins</a>}
-      </div>
-    </div>
-  </section>
+	<section class="sb-cta-band" aria-labelledby="cta-heading" data-reveal>
+		<div class="sb-wrap sb-cta-band__inner" data-reveal-child style="--i: 0">
+			<h2 id="cta-heading">Need something else?</h2>
+			<p>
+				Questions and plugin ideas go to{' '}
+				<a href="mailto:maosa.sam@gmail.com">maosa.sam@gmail.com</a>. Source lives on{' '}
+				<a href="https://github.com/coolsam726">GitHub</a>.
+			</p>
+		</div>
+	</section>
 </div>
 
 <script>
-  const sections = document.querySelectorAll<HTMLElement>('[data-reveal]');
+	const sections = document.querySelectorAll<HTMLElement>('[data-reveal]');
 
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.replace('is-pending', 'is-revealed');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px' },
-    );
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						entry.target.classList.replace('is-pending', 'is-revealed');
+						observer.unobserve(entry.target);
+					}
+				}
+			},
+			{ rootMargin: '0px 0px -10% 0px' },
+		);
 
-    for (const section of sections) {
-      section.classList.add('is-pending');
-      observer.observe(section);
-    }
-  }
+		for (const section of sections) {
+			section.classList.add('is-pending');
+			observer.observe(section);
+		}
+	}
 </script>
 
 <style>
-  .sb-home h2 {
-    margin: 0 0 0.7rem;
-    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
-    font-weight: 750;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    color: var(--sb-ink);
-  }
+	.sb-home h2 {
+		margin: 0 0 0.7rem;
+		font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+		font-weight: 750;
+		letter-spacing: -0.025em;
+		line-height: 1.15;
+		color: var(--sb-ink);
+	}
 
-  .sb-lead {
-    max-width: 40rem;
-    margin: 0 0 2.25rem;
-    font-size: 1.08rem;
-    color: var(--sb-muted);
-  }
+	.sb-lead {
+		max-width: 36rem;
+		margin: 0 0 1.75rem;
+		font-size: 1.05rem;
+		color: var(--sb-muted);
+	}
 
-  .sb-section {
-    padding-block: 3.75rem;
-    border-top: 1px solid var(--sb-line);
-    background: var(--sb-cream);
-  }
+	.sb-section {
+		padding-block: 3.25rem;
+		border-top: 1px solid var(--sb-line);
+		background: var(--sb-cream);
+	}
 
-  .sb-section--plugins {
-    padding-block: 3rem 3.5rem;
-  }
+	.sb-section--plugins {
+		padding-block: 2.75rem 3.25rem;
+	}
 
-  .sb-section--muted {
-    background: var(--sb-paper);
-  }
+	.sb-section--muted {
+		background: var(--sb-paper);
+	}
 
-  .sb-catalog {
-    display: grid;
-    gap: 2.75rem;
-  }
+	.sb-catalog {
+		display: grid;
+		gap: 2.25rem;
+	}
 
-  .sb-catalog__head {
-    margin-bottom: 1rem;
-  }
+	.sb-catalog__head {
+		margin-bottom: 1rem;
+	}
 
-  .sb-catalog__head h3 {
-    margin: 0 0 0.35rem;
-    font-size: 1.35rem;
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    color: var(--sb-ink);
-  }
+	.sb-catalog__head h3 {
+		margin: 0 0 0.35rem;
+		font-size: 1.2rem;
+		font-weight: 750;
+		letter-spacing: -0.02em;
+		color: var(--sb-ink);
+	}
 
-  .sb-catalog__head p {
-    margin: 0;
-    max-width: 36rem;
-    color: var(--sb-muted);
-  }
+	.sb-catalog__head p {
+		margin: 0;
+		max-width: 36rem;
+		color: var(--sb-muted);
+	}
 
-  /* Ink band */
-  .sb-band {
-    padding-block: 4.75rem;
-  }
+	.sb-start {
+		display: grid;
+		gap: 0.25rem;
+		justify-items: start;
+	}
 
-  .sb-band--ink {
-    --sb-band-muted: rgb(244 235 228 / 0.7);
-    background: var(--sb-band-ink-bg);
-    color: #f4ebe4;
-  }
+	.sb-steps {
+		display: grid;
+		gap: 0.85rem;
+		width: min(100%, 38rem);
+		margin: 0 0 1.5rem;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
 
-  .sb-band--ink h2 {
-    color: #fffaf6;
-  }
+	.sb-steps--stack {
+		grid-template-columns: 1fr;
+	}
 
-  .sb-band--ink p {
-    max-width: 36rem;
-    margin: 0;
-    font-size: 1.12rem;
-    color: rgb(244 235 228 / 0.78);
-  }
+	.sb-steps li {
+		margin: 0;
+		padding: 1rem 1.05rem 0.95rem;
+		border-top: 3px solid var(--sb-orange);
+		background: var(--sb-cream);
+		counter-increment: step;
+	}
 
-  .sb-band__split {
-    display: grid;
-    gap: 2.5rem;
-    align-items: center;
-  }
+	.sb-steps li::before {
+		content: counter(step, decimal-leading-zero);
+		display: block;
+		margin-bottom: 0.4rem;
+		font-family: var(--sl-font-mono);
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--sb-orange-deep);
+	}
 
-  /* Install grid */
-  .sb-install-grid {
-    display: grid;
-    gap: 1.5rem;
-  }
+	.sb-steps strong {
+		display: block;
+		margin-bottom: 0.4rem;
+		font-size: 1.02rem;
+		color: var(--sb-ink);
+	}
 
-  .sb-install-grid > article {
-    padding: 1.5rem;
-    border: 1px solid var(--sb-line);
-    border-radius: 0.85rem;
-    background: var(--sb-cream);
-  }
+	.sb-steps code {
+		display: block;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--sb-ink-soft);
+		font-family: var(--sl-font-mono);
+		font-size: 0.82rem;
+		overflow-wrap: break-word;
+	}
 
-  .sb-install-grid__label {
-    margin: 0 0 0.35rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--sb-orange-deep);
-  }
+	.sb-cta-band {
+		padding-block: 3.5rem;
+		background: var(--sb-cta-band-bg);
+		color: #fff;
+	}
 
-  .sb-install-grid h3 {
-    margin: 0 0 1.15rem;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--sb-ink);
-  }
+	.sb-cta-band h2 {
+		color: #fff;
+	}
 
-  .sb-install-grid__note {
-    margin: 1rem 0 0;
-    color: var(--sb-muted);
-    font-size: 0.95rem;
-  }
+	.sb-cta-band p {
+		max-width: 36rem;
+		margin: 0;
+		font-size: 1.05rem;
+		color: rgb(255 255 255 / 0.88);
+	}
 
-  .sb-install-grid__note a {
-    font-weight: 600;
-    color: var(--sb-orange-deep);
-    text-decoration: none;
-  }
-
-  .sb-install-grid__note a:hover {
-    text-decoration: underline;
-  }
-
-  .sb-install-grid .sb-button {
-    margin-top: 0.25rem;
-  }
-
-  /* Steps */
-  .sb-steps {
-    display: grid;
-    gap: 1rem;
-    margin: 0 0 1.75rem;
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-  }
-
-  .sb-steps--stack {
-    grid-template-columns: 1fr;
-  }
-
-  .sb-steps li {
-    margin: 0;
-    padding: 1.1rem 1.05rem 1rem;
-    border-top: 3px solid var(--sb-orange);
-    background: var(--sb-paper);
-    counter-increment: step;
-  }
-
-  .sb-steps li::before {
-    content: counter(step, decimal-leading-zero);
-    display: block;
-    margin-bottom: 0.45rem;
-    font-family: var(--sl-font-mono);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--sb-orange-deep);
-  }
-
-  .sb-steps strong {
-    display: block;
-    margin-bottom: 0.45rem;
-    font-size: 1.02rem;
-    color: var(--sb-ink);
-  }
-
-  .sb-steps code {
-    display: block;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--sb-ink-soft);
-    font-family: var(--sl-font-mono);
-    font-size: 0.82rem;
-    overflow-wrap: break-word;
-  }
-
-  /* Ecosystem */
-  .sb-eco-grid {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .sb-eco-grid article {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 1.5rem;
-    border: 1px solid var(--sb-line);
-    border-radius: 0.85rem;
-    background: var(--sb-paper);
-    transition:
-      transform 0.22s var(--sb-ease),
-      border-color 0.2s ease,
-      box-shadow 0.22s ease;
-  }
-
-  .sb-eco-grid article:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--sb-orange) 45%, transparent);
-    box-shadow: 0 18px 36px -24px rgb(241 81 27 / 0.45);
-  }
-
-  .sb-eco-grid h3 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--sb-ink);
-  }
-
-  .sb-eco-grid p {
-    flex: 1;
-    margin: 0;
-    color: var(--sb-muted);
-  }
-
-  .sb-eco-grid a {
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--sb-orange-deep);
-  }
-
-  /* CTA band */
-  .sb-cta-band {
-    padding-block: 4.5rem;
-    background: var(--sb-cta-band-bg);
-    color: #fff;
-  }
-
-  .sb-cta-band h2 {
-    color: #fff;
-  }
-
-  .sb-cta-band p {
-    max-width: 36rem;
-    margin: 0 0 1.75rem;
-    font-size: 1.1rem;
-    color: rgb(255 255 255 / 0.86);
-  }
-
-  @media (min-width: 50rem) {
-    .sb-install-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .sb-eco-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 56rem) {
-    .sb-band__split {
-      grid-template-columns: 1fr 1.1fr;
-      gap: 3.5rem;
-    }
-  }
+	.sb-cta-band a {
+		color: #fff;
+		font-weight: 650;
+		text-underline-offset: 0.15em;
+	}
 </style>

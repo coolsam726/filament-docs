@@ -1,65 +1,91 @@
 ---
 /**
- * Savannabits wordmark + FILAMENT product label, both linking to the docs hub.
- * Replaces the @almasix/starlight-theme SiteTitle, which links the mark to almasix.com and
- * bottom-aligns the label against a padded 1600×400 banner.
+ * Savannabits wordmark + product label.
+ * On the hub the label is FILAMENT; inside a plugin’s docs it becomes that plugin’s name
+ * so the header reflects what you are reading.
  */
+import { pluginForRoute } from '../plugins.mjs';
+
 const homeHref = 'https://filament.savannabits.com/';
+const routeId = Astro.locals.starlightRoute.id;
+const plugin = pluginForRoute(routeId);
+const productLabel = plugin ? plugin.name.toUpperCase() : 'FILAMENT';
+const productHref = plugin ? `/${plugin.slug}/` : homeHref;
+const ariaLabel = plugin
+	? `Savannabits ${plugin.name} documentation`
+	: 'Savannabits Filament plugins — home';
 ---
 
-<a class="sb-site-title" href={homeHref} aria-label="Savannabits Filament plugins — home" translate="no">
-  <img src="/savannabits-wordmark.svg" alt="Savannabits" width="1576" height="276" />
-  <span class="sb-site-title__product" aria-hidden="true">
-    <svg viewBox="0 0 8 8" width="7" height="7"><circle cx="4" cy="4" r="4" fill="#F1511B"></circle></svg>
-    FILAMENT
-  </span>
-</a>
+<div class="sb-site-title" translate="no">
+	<a class="sb-site-title__mark" href={homeHref} aria-label="Savannabits Filament plugins — home">
+		<img src="/savannabits-wordmark.svg" alt="Savannabits" width="1576" height="276" />
+	</a>
+	<a class="sb-site-title__product" href={productHref} aria-label={ariaLabel}>
+		<svg viewBox="0 0 8 8" width="7" height="7" aria-hidden="true">
+			<circle cx="4" cy="4" r="4" fill="#F1511B"></circle>
+		</svg>
+		<span class="sb-site-title__label">{productLabel}</span>
+	</a>
+</div>
 
 <style>
-  .sb-site-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-width: 0;
-    text-decoration: none;
-    white-space: nowrap;
-  }
+	.sb-site-title {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		min-width: 0;
+		white-space: nowrap;
+	}
 
-  .sb-site-title img {
-    display: block;
-    height: 2.35rem;
-    width: auto;
-    max-width: 100%;
-  }
+	.sb-site-title__mark {
+		display: inline-flex;
+		min-width: 0;
+		text-decoration: none;
+	}
 
-  .sb-site-title__product {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-family: var(--sl-font);
-    font-size: 0.95rem;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 0.06em;
-    color: #286291;
-    transition: color 0.15s ease;
-  }
+	.sb-site-title__mark img {
+		display: block;
+		height: 2.35rem;
+		width: auto;
+		max-width: 100%;
+	}
 
-  :global(:root:not([data-theme='light'])) .sb-site-title__product {
-    color: #4a9bc9;
-  }
+	.sb-site-title__product {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		min-width: 0;
+		text-decoration: none;
+	}
 
-  .sb-site-title:hover .sb-site-title__product {
-    color: #f1511b;
-  }
+	.sb-site-title__label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-family: var(--sl-font);
+		font-size: 0.92rem;
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: 0.05em;
+		color: #286291;
+		transition: color 0.15s ease;
+	}
 
-  @media (max-width: 30rem) {
-    .sb-site-title img {
-      height: 1.85rem;
-    }
+	:global(:root:not([data-theme='light'])) .sb-site-title__label {
+		color: #4a9bc9;
+	}
 
-    .sb-site-title__product {
-      font-size: 0.8rem;
-    }
-  }
+	.sb-site-title__product:hover .sb-site-title__label {
+		color: #f1511b;
+	}
+
+	@media (max-width: 40rem) {
+		.sb-site-title__mark img {
+			height: 1.75rem;
+		}
+
+		.sb-site-title__label {
+			font-size: 0.72rem;
+			letter-spacing: 0.04em;
+		}
+	}
 </style>

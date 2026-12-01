@@ -1,808 +1,168 @@
 ---
 /**
- * Home page hero (overrides Starlight's `Hero`, which only renders on pages with `hero`
- * frontmatter). Copy and actions come from frontmatter; the preview is a per-plugin install
- * walkthrough (Privato for premium, Packagist for open source).
+ * Home page hero — brand, one headline, one lede, CTAs, and a product screenshot.
  */
 import { LinkButton } from '@astrojs/starlight/components';
-import { isPremium, licenseLabel, packagistUrlFor, plugins, privato } from '../plugins.mjs';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero || {};
-
-/** @param {import('../plugins.mjs').DocumentedPlugin} plugin */
-function premiumSlides(plugin) {
-  const checkoutPath = plugin.purchaseUrl?.replace(/^https?:\/\//, '') ?? `${privato.host}/portal/${plugin.slug}/checkout`;
-
-  return [
-    {
-      label: 'Buy',
-      html: `
-        <p style="--i: 0"><span class="sb-prompt">→</span> ${checkoutPath}</p>
-        <p class="sb-dim" style="--i: 1">Single Project · Unlimited Projects · Stripe checkout</p>
-        <p class="sb-ok" style="--i: 2">✓ License key sent to you@example.com</p>
-      `,
-    },
-    {
-      label: 'Repository',
-      html: `
-        <p style="--i: 0">
-          <span class="sb-prompt">$</span> composer config repositories.coolsam composer
-          ${privato.registryUrl}
-        </p>
-        <p class="sb-ok" style="--i: 1">✓ composer.json → repositories.coolsam</p>
-      `,
-    },
-    {
-      label: 'Authenticate',
-      html: `
-        <p style="--i: 0">
-          <span class="sb-prompt">$</span> composer config --auth http-basic.${privato.host}
-          <span class="sb-hi">you@example.com</span> <span class="sb-hi">YOUR-LICENSE-KEY</span>
-        </p>
-        <p class="sb-ok" style="--i: 1">✓ auth.json written</p>
-        <p class="sb-dim" style="--i: 2"># keep auth.json out of git · use COMPOSER_AUTH in CI</p>
-      `,
-    },
-    {
-      label: 'Require',
-      html: `
-        <p style="--i: 0"><span class="sb-prompt">$</span> composer require ${plugin.package}</p>
-        <p class="sb-ok" style="--i: 1">✓ ${plugin.package} installed</p>
-        <p style="--i: 2"><span class="sb-prompt">$</span> php artisan filament:assets</p>
-        <p class="sb-ok" style="--i: 3">✓ assets published</p>
-      `,
-    },
-    {
-      label: 'Docs',
-      ms: 4200,
-      html: `
-        <p class="sb-dim" style="--i: 0"># register the plugin on your Filament panel</p>
-        <p style="--i: 1"><span class="sb-prompt">→</span> /${plugin.slug}/installation/</p>
-        <p class="sb-ok" style="--i: 2">✓ Premium install via Privato Composer</p>
-        <p class="sb-cursor" style="--i: 3" aria-hidden="true"></p>
-      `,
-    },
-  ];
-}
-
-/** @param {import('../plugins.mjs').DocumentedPlugin} plugin */
-function openSourceSlides(plugin) {
-  const packagistPath = (packagistUrlFor(plugin) ?? `https://packagist.org/packages/${plugin.package}`).replace(
-    /^https?:\/\//,
-    '',
-  );
-  const sourceHint = plugin.repository ? plugin.repository.replace(/^https?:\/\//, '') : packagistPath;
-
-  return [
-    {
-      label: 'Require',
-      html: `
-        <p style="--i: 0"><span class="sb-prompt">$</span> composer require ${plugin.package}</p>
-        <p class="sb-ok" style="--i: 1">✓ ${plugin.package} installed from Packagist</p>
-        <p class="sb-dim" style="--i: 2"># public Packagist · no extra repository or license key</p>
-      `,
-    },
-    {
-      label: 'Source',
-      html: `
-        <p style="--i: 0"><span class="sb-prompt">→</span> ${sourceHint}</p>
-        <p class="sb-dim" style="--i: 1"># ${packagistPath}</p>
-        <p class="sb-ok" style="--i: 2">✓ Open source · issues and PRs welcome</p>
-      `,
-    },
-    {
-      label: 'Assets',
-      html: `
-        <p style="--i: 0"><span class="sb-prompt">$</span> php artisan filament:assets</p>
-        <p class="sb-ok" style="--i: 1">✓ Filament assets up to date</p>
-      `,
-    },
-    {
-      label: 'Docs',
-      ms: 4200,
-      html: `
-        <p class="sb-dim" style="--i: 0"># wire it up in your PanelProvider</p>
-        <p style="--i: 1"><span class="sb-prompt">→</span> /${plugin.slug}/</p>
-        <p class="sb-ok" style="--i: 2">✓ Open source install via Packagist</p>
-        <p class="sb-cursor" style="--i: 3" aria-hidden="true"></p>
-      `,
-    },
-  ];
-}
-
-const walkthroughs = plugins.map((plugin) => ({
-  slug: plugin.slug,
-  name: plugin.name,
-  package: plugin.package,
-  license: plugin.license,
-  licenseLabel: licenseLabel(plugin),
-  slides: isPremium(plugin) ? premiumSlides(plugin) : openSourceSlides(plugin),
-}));
 ---
 
 <section class="sb-hero not-content" aria-labelledby="_top">
-  <div class="sb-hero__plane" aria-hidden="true"></div>
-  <div class="sb-wrap sb-hero__stage">
-    <div class="sb-hero__copy">
-      <p class="sb-hero__brand">
-        <img src="/savannabits-wordmark.svg" alt="Savannabits" width="1576" height="276" />
-      </p>
-      <h1 id="_top" data-page-title set:html={title} />
-      {tagline && <p class="sb-hero__lede" set:html={tagline} />}
-      {
-        actions.length > 0 && (
-          <div class="sb-cta-row">
-            {actions.map(({ attrs: { class: className, ...attrs } = {}, icon, link: href, text, variant }) => (
-              <LinkButton {href} {variant} icon={icon?.name} class:list={['sb-btn', className]} {...attrs}>
-                {text}
-              </LinkButton>
-            ))}
-          </div>
-        )
-      }
-    </div>
+	<div class="sb-hero__plane" aria-hidden="true"></div>
+	<div class="sb-wrap sb-hero__stage">
+		<div class="sb-hero__copy">
+			<p class="sb-hero__brand">
+				<img src="/savannabits-wordmark.svg" alt="Savannabits" width="1576" height="276" />
+			</p>
+			<h1 id="_top" data-page-title set:html={title} />
+			{tagline && <p class="sb-hero__lede" set:html={tagline} />}
+			{
+				actions.length > 0 && (
+					<div class="sb-cta-row">
+						{actions.map(({ attrs: { class: className, ...attrs } = {}, icon, link: href, text, variant }) => (
+							<LinkButton {href} {variant} icon={icon?.name} class:list={['sb-btn', className]} {...attrs}>
+								{text}
+							</LinkButton>
+						))}
+					</div>
+				)
+			}
+		</div>
 
-    <figure class="sb-hero__preview" aria-label="Installation walkthrough">
-      <div
-        class="sb-term"
-        data-sb-term
-        tabindex="0"
-        aria-roledescription="carousel"
-        aria-label="Installation walkthrough. Choose a plugin, then hover or focus to pause. Use arrow keys to change steps."
-      >
-        {
-          walkthroughs.length > 1 && (
-            <div class="sb-term__plugins" role="tablist" aria-label="Plugins">
-              {walkthroughs.map((item, index) => (
-                <button
-                  type="button"
-                  role="tab"
-                  data-plugin-tab
-                  data-plugin={item.slug}
-                  aria-selected={index === 0 ? 'true' : 'false'}
-                >
-                  {item.name}
-                  <span class:list={['sb-term__pill', item.license === 'premium' ? 'is-premium' : 'is-oss']}>
-                    {item.licenseLabel}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )
-        }
-        {
-          walkthroughs.map((item, pluginIndex) => (
-            <div
-              class:list={['sb-term__plugin', pluginIndex === 0 && 'is-active']}
-              data-plugin-panel
-              data-plugin={item.slug}
-              hidden={pluginIndex !== 0}
-            >
-              <div class="sb-term__chrome" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <code class="sb-term__title">{item.package}</code>
-                <span class="sb-term__hold">paused</span>
-              </div>
-              <div class="sb-term__viewport">
-                {item.slides.map((slide, slideIndex) => (
-                  <div
-                    class:list={['sb-term__slide', slideIndex === 0 && 'is-active']}
-                    data-slide
-                    data-label={slide.label}
-                    data-ms={slide.ms}
-                    set:html={slide.html}
-                  />
-                ))}
-              </div>
-            </div>
-          ))
-        }
-        <div class="sb-term__footer">
-          <div class="sb-term__dots" role="tablist" aria-label="Walkthrough steps"></div>
-          <button type="button" class="sb-term__pin" data-pin aria-pressed="false">Pin step</button>
-        </div>
-        <div class="sb-term__progress" aria-hidden="true"><span></span></div>
-      </div>
-      <figcaption>
-        {
-          walkthroughs.length > 1
-            ? 'Switch plugins for the right install path · hover to pause · ← → for steps'
-            : 'Hover to pause · pin a step to study it · ← → to move'
-        }
-      </figcaption>
-    </figure>
-  </div>
+		<figure class="sb-hero__preview">
+			<img
+				src="/images/filament-chrome/light-dark-split.png"
+				alt="Filament Chrome panel in light and dark modes"
+				width="1600"
+				height="900"
+				loading="eager"
+				decoding="async"
+			/>
+			<figcaption>Filament Chrome — themes that own the panel chrome.</figcaption>
+		</figure>
+	</div>
 </section>
 
-<script>
-  const DEFAULT_MS = 3400;
-
-  for (const term of document.querySelectorAll<HTMLElement>('[data-sb-term]')) {
-    const pluginTabs = [...term.querySelectorAll<HTMLButtonElement>('[data-plugin-tab]')];
-    const pluginPanels = [...term.querySelectorAll<HTMLElement>('[data-plugin-panel]')];
-    const dots = term.querySelector<HTMLElement>('.sb-term__dots')!;
-    const pin = term.querySelector<HTMLButtonElement>('[data-pin]')!;
-    const progress = term.querySelector<HTMLElement>('.sb-term__progress span')!;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let activePanel = pluginPanels[0] ?? null;
-    let slides: HTMLElement[] = [];
-    let buttons: HTMLButtonElement[] = [];
-    let index = 0;
-    let timer: number | undefined;
-    let held = false;
-    let pinned = false;
-    let pluginTimer: number | undefined;
-
-    const durationOf = (slide: HTMLElement) => Number(slide.dataset.ms ?? DEFAULT_MS);
-
-    function bindSlides(panel: HTMLElement) {
-      slides = [...panel.querySelectorAll<HTMLElement>('[data-slide]')];
-      dots.replaceChildren();
-      buttons = slides.map((slide, slideIndex) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.role = 'tab';
-        button.ariaLabel = slide.dataset.label ?? `Step ${slideIndex + 1}`;
-        button.addEventListener('click', () => show(slideIndex));
-        dots.append(button);
-        return button;
-      });
-      index = 0;
-    }
-
-    function schedule() {
-      window.clearTimeout(timer);
-      term.classList.remove('is-playing');
-
-      if (!activePanel || reducedMotion || held || pinned || slides.length === 0) {
-        return;
-      }
-
-      const duration = durationOf(slides[index]);
-      term.style.setProperty('--slide-ms', `${duration}ms`);
-      void progress.offsetWidth;
-      term.classList.add('is-playing');
-      timer = window.setTimeout(() => show((index + 1) % slides.length), duration);
-    }
-
-    function show(nextIndex: number) {
-      if (slides.length === 0) {
-        return;
-      }
-
-      slides[index]?.classList.remove('is-active', 'is-typing');
-      index = (nextIndex + slides.length) % slides.length;
-      slides[index].classList.add('is-active');
-
-      if (!reducedMotion) {
-        slides[index].classList.add('is-typing');
-      }
-
-      buttons.forEach((button, buttonIndex) => {
-        button.ariaSelected = String(buttonIndex === index);
-      });
-
-      schedule();
-    }
-
-    function selectPlugin(slug: string, { restartCycle = true }: { restartCycle?: boolean } = {}) {
-      const nextPanel = pluginPanels.find((panel) => panel.dataset.plugin === slug) ?? pluginPanels[0];
-      if (!nextPanel) {
-        return;
-      }
-
-      activePanel = nextPanel;
-      for (const panel of pluginPanels) {
-        const active = panel === nextPanel;
-        panel.classList.toggle('is-active', active);
-        panel.hidden = !active;
-      }
-
-      for (const tab of pluginTabs) {
-        tab.ariaSelected = String(tab.dataset.plugin === nextPanel.dataset.plugin);
-      }
-
-      bindSlides(nextPanel);
-      show(0);
-
-      if (restartCycle) {
-        schedulePluginCycle();
-      }
-    }
-
-    function schedulePluginCycle() {
-      window.clearTimeout(pluginTimer);
-      if (reducedMotion || held || pinned || pluginPanels.length < 2) {
-        return;
-      }
-
-      // After finishing a few step cycles, rotate to the next plugin.
-      pluginTimer = window.setTimeout(() => {
-        if (held || pinned) {
-          return;
-        }
-
-        const currentIndex = pluginPanels.indexOf(activePanel!);
-        const next = pluginPanels[(currentIndex + 1) % pluginPanels.length];
-        if (next?.dataset.plugin) {
-          selectPlugin(next.dataset.plugin, { restartCycle: true });
-        }
-      }, 18_000);
-    }
-
-    const hold = (value: boolean) => {
-      held = value;
-      term.classList.toggle('is-held', held || pinned);
-      schedule();
-      if (!held && !pinned) {
-        schedulePluginCycle();
-      } else {
-        window.clearTimeout(pluginTimer);
-      }
-    };
-
-    for (const tab of pluginTabs) {
-      tab.addEventListener('click', () => {
-        if (tab.dataset.plugin) {
-          selectPlugin(tab.dataset.plugin);
-        }
-      });
-    }
-
-    term.addEventListener('mouseenter', () => hold(true));
-    term.addEventListener('mouseleave', () => hold(false));
-    term.addEventListener('focusin', () => hold(true));
-    term.addEventListener('focusout', (event) => {
-      if (!term.contains(event.relatedTarget as Node | null)) {
-        hold(false);
-      }
-    });
-    term.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') {
-        show(index + 1);
-      } else if (event.key === 'ArrowLeft') {
-        show(index - 1);
-      }
-    });
-    pin.addEventListener('click', () => {
-      pinned = !pinned;
-      pin.ariaPressed = String(pinned);
-      hold(held);
-    });
-
-    if (activePanel) {
-      bindSlides(activePanel);
-      show(0);
-      schedulePluginCycle();
-    }
-  }
-</script>
-
 <style>
-  .sb-hero {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-items: center;
-    min-height: unset;
-    overflow: clip;
-    background:
-      radial-gradient(ellipse 70% 55% at 12% 20%, var(--sb-hero-wash-a), transparent 58%),
-      radial-gradient(ellipse 55% 45% at 92% 78%, var(--sb-hero-wash-b), transparent 52%),
-      var(--sb-hero-base);
-  }
+	.sb-hero {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		align-items: center;
+		overflow: clip;
+		background:
+			radial-gradient(ellipse 70% 55% at 12% 20%, var(--sb-hero-wash-a), transparent 58%),
+			radial-gradient(ellipse 55% 45% at 92% 78%, var(--sb-hero-wash-b), transparent 52%),
+			var(--sb-hero-base);
+	}
 
-  .sb-hero__plane {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--sb-hero-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--sb-hero-grid) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 100%);
-    animation: sb-grid-drift 32s linear infinite;
-  }
+	.sb-hero__plane {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-image:
+			linear-gradient(var(--sb-hero-grid) 1px, transparent 1px),
+			linear-gradient(90deg, var(--sb-hero-grid) 1px, transparent 1px);
+		background-size: 56px 56px;
+		mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 100%);
+		animation: sb-grid-drift 32s linear infinite;
+	}
 
-  .sb-hero__stage {
-    position: relative;
-    display: grid;
-    gap: 2.25rem;
-    align-items: center;
-    padding-block: 2.5rem 2.75rem;
-  }
+	.sb-hero__stage {
+		position: relative;
+		display: grid;
+		gap: 2rem;
+		align-items: center;
+		padding-block: 2.35rem 2.5rem;
+	}
 
-  .sb-hero__copy {
-    max-width: 36rem;
-  }
+	.sb-hero__copy {
+		max-width: 34rem;
+	}
 
-  .sb-hero__brand {
-    margin: 0 0 1.15rem;
-    animation: sb-rise 0.85s var(--sb-ease) both;
-  }
+	.sb-hero__brand {
+		margin: 0 0 1rem;
+		animation: sb-rise 0.85s var(--sb-ease) both;
+	}
 
-  .sb-hero__brand img {
-    display: block;
-    width: min(100%, 15.5rem);
-    height: auto;
-    transform-origin: left center;
-    animation: sb-brand-settle 1.1s var(--sb-ease) both;
-  }
+	.sb-hero__brand img {
+		display: block;
+		width: min(100%, 14.5rem);
+		height: auto;
+	}
 
-  .sb-hero h1 {
-    margin: 0 0 0.85rem;
-    font-size: clamp(1.85rem, 4.2vw, 2.85rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.08;
-    color: var(--sb-ink);
-    animation: sb-rise 0.85s var(--sb-ease) 0.08s both;
-  }
+	.sb-hero h1 {
+		margin: 0 0 0.8rem;
+		font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+		font-weight: 800;
+		letter-spacing: -0.035em;
+		line-height: 1.08;
+		color: var(--sb-ink);
+		animation: sb-rise 0.85s var(--sb-ease) 0.08s both;
+	}
 
-  .sb-hero h1 :global(em) {
-    font-style: normal;
-    color: var(--sb-orange);
-  }
+	.sb-hero h1 :global(em) {
+		font-style: normal;
+		color: var(--sb-orange);
+	}
 
-  .sb-hero__lede {
-    margin: 0 0 1.5rem;
-    max-width: 34rem;
-    font-size: clamp(1rem, 1.6vw, 1.12rem);
-    color: var(--sb-muted);
-    animation: sb-rise 0.85s var(--sb-ease) 0.14s both;
-  }
+	.sb-hero__lede {
+		margin: 0 0 1.4rem;
+		max-width: 32rem;
+		font-size: clamp(1rem, 1.6vw, 1.1rem);
+		color: var(--sb-muted);
+		animation: sb-rise 0.85s var(--sb-ease) 0.14s both;
+	}
 
-  .sb-hero__copy .sb-cta-row {
-    animation: sb-rise 0.85s var(--sb-ease) 0.2s both;
-  }
+	.sb-hero__copy .sb-cta-row {
+		animation: sb-rise 0.85s var(--sb-ease) 0.2s both;
+	}
 
-  .sb-hero__preview {
-    margin: 0;
-    width: min(100%, 42rem);
-    animation: sb-preview-in 1.05s var(--sb-ease) 0.18s both;
-  }
+	.sb-hero__preview {
+		margin: 0;
+		width: min(100%, 42rem);
+		animation: sb-rise 0.95s var(--sb-ease) 0.18s both;
+	}
 
-  .sb-hero__preview figcaption {
-    margin-top: 0.75rem;
-    font-size: 0.84rem;
-    color: var(--sb-muted);
-  }
+	.sb-hero__preview img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.9rem;
+		border: 1px solid var(--sb-line-strong);
+		box-shadow: 0 28px 60px -34px rgb(28 20 17 / 0.55);
+		background: var(--sb-paper);
+	}
 
-  /* Terminal */
-  .sb-term {
-    --slide-ms: 3400ms;
-    position: relative;
-    overflow: hidden;
-    border-radius: 1rem;
-    background: #17120f;
-    color: #f3ebe4;
-    border: 1px solid rgb(255 255 255 / 0.08);
-    box-shadow:
-      inset 0 1px rgb(255 255 255 / 0.06),
-      0 32px 70px -28px rgb(28 20 17 / 0.58);
-    animation: sb-term-glow 6s ease-in-out infinite alternate;
-  }
+	.sb-hero__preview figcaption {
+		margin-top: 0.7rem;
+		font-size: 0.84rem;
+		color: var(--sb-muted);
+	}
 
-  .sb-term:focus-visible {
-    outline: 2px solid var(--sb-orange);
-    outline-offset: 3px;
-  }
+	@keyframes sb-grid-drift {
+		to {
+			background-position: 56px 56px;
+		}
+	}
 
-  .sb-term__plugins {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    padding: 0.7rem 0.85rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.07);
-    background: rgb(255 255 255 / 0.03);
-  }
+	@media (min-width: 60rem) {
+		.sb-hero__stage {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+			gap: 2.25rem;
+			padding-block: 2.75rem 3rem;
+		}
 
-  .sb-term__plugins button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.65rem;
-    border: 1px solid rgb(255 255 255 / 0.1);
-    border-radius: 0.4rem;
-    background: transparent;
-    color: rgb(243 235 228 / 0.72);
-    font: inherit;
-    font-size: 0.78rem;
-    font-weight: 650;
-    cursor: pointer;
-  }
+		.sb-hero__preview {
+			width: 100%;
+		}
+	}
 
-  .sb-term__plugins button[aria-selected='true'] {
-    color: #fffaf6;
-    border-color: rgb(241 81 27 / 0.55);
-    background: rgb(241 81 27 / 0.18);
-  }
-
-  .sb-term__pill {
-    padding: 0.08rem 0.35rem;
-    border-radius: 999px;
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .sb-term__pill.is-premium {
-    color: #ffb08a;
-    background: rgb(241 81 27 / 0.22);
-  }
-
-  .sb-term__pill.is-oss {
-    color: #9ec9e4;
-    background: rgb(74 155 201 / 0.22);
-  }
-
-  .sb-term__chrome {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.85rem 1.15rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.07);
-    background: rgb(255 255 255 / 0.03);
-  }
-
-  .sb-term__chrome > span:not(.sb-term__hold) {
-    width: 0.62rem;
-    height: 0.62rem;
-    border-radius: 50%;
-  }
-
-  .sb-term__chrome > span:nth-child(1) {
-    background: #e07a5a;
-  }
-
-  .sb-term__chrome > span:nth-child(2) {
-    background: #d4a574;
-  }
-
-  .sb-term__chrome > span:nth-child(3) {
-    background: #6a9b7a;
-  }
-
-  .sb-term__title {
-    margin-left: auto;
-    padding: 0;
-    border: 0;
-    background: none;
-    font-size: 0.78rem;
-    color: rgb(243 235 228 / 0.45);
-  }
-
-  .sb-term__hold {
-    display: none;
-    margin-left: 0.75rem;
-    padding: 0.15rem 0.45rem;
-    border-radius: 0.3rem;
-    font-size: 0.68rem;
-    font-weight: 650;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #fffaf6;
-    background: rgb(241 81 27 / 0.85);
-  }
-
-  .sb-term:global(.is-held) .sb-term__hold {
-    display: inline-block;
-  }
-
-  .sb-term__viewport {
-    position: relative;
-    min-height: 16.5rem;
-    font-family: var(--sl-font-mono);
-    font-size: clamp(0.85rem, 1.25vw, 0.98rem);
-    line-height: 1.6;
-  }
-
-  .sb-term__slide {
-    position: absolute;
-    inset: 1.35rem 1.45rem 1.55rem;
-    opacity: 0;
-    transform: translateY(0.65rem) scale(0.985);
-    pointer-events: none;
-    overflow-wrap: anywhere;
-    transition:
-      opacity 0.4s ease,
-      transform 0.4s ease;
-  }
-
-  .sb-term__slide:global(.is-active) {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  .sb-term__slide:global(.is-typing) > * {
-    animation: sb-line-in 0.42s var(--sb-ease) both;
-    animation-delay: calc(var(--i, 0) * 0.18s + 0.08s);
-  }
-
-  .sb-term__slide p {
-    margin: 0 0 0.45rem;
-  }
-
-  .sb-prompt {
-    margin-right: 0.45rem;
-    color: #ff7a4d;
-  }
-
-  .sb-dim {
-    color: rgb(243 235 228 / 0.55);
-  }
-
-  .sb-ok {
-    color: #8fbf9a;
-  }
-
-  .sb-hi {
-    color: #7eb6d9;
-    font-weight: 500;
-  }
-
-  .sb-cursor {
-    display: inline-block;
-    width: 0.55rem;
-    height: 1.05em;
-    background: #ff7a4d;
-    animation: sb-blink 1s steps(1) infinite !important;
-  }
-
-  .sb-term__footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.7rem 1.15rem 0.85rem;
-    border-top: 1px solid rgb(255 255 255 / 0.06);
-    background: rgb(255 255 255 / 0.02);
-  }
-
-  .sb-term__dots {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .sb-term__dots :global(button) {
-    width: 0.55rem;
-    height: 0.55rem;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: rgb(243 235 228 / 0.28);
-    cursor: pointer;
-    transition:
-      width 0.18s ease,
-      background 0.18s ease;
-  }
-
-  .sb-term__dots :global(button[aria-selected='true']) {
-    width: 1.25rem;
-    background: #ff7a4d;
-  }
-
-  .sb-term__dots :global(button:focus-visible),
-  .sb-term__pin:focus-visible,
-  .sb-term__plugins button:focus-visible {
-    outline: 2px solid #ff7a4d;
-    outline-offset: 2px;
-  }
-
-  .sb-term__pin {
-    padding: 0.3rem 0.65rem;
-    border: 1px solid rgb(255 255 255 / 0.12);
-    border-radius: 0.4rem;
-    background: transparent;
-    color: rgb(243 235 228 / 0.72);
-    font: inherit;
-    font-size: 0.72rem;
-    font-weight: 650;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-  }
-
-  .sb-term__pin:hover,
-  .sb-term__pin[aria-pressed='true'] {
-    color: #fffaf6;
-    border-color: rgb(241 81 27 / 0.55);
-    background: rgb(241 81 27 / 0.18);
-  }
-
-  .sb-term__progress {
-    height: 2px;
-    background: rgb(255 255 255 / 0.06);
-  }
-
-  .sb-term__progress span {
-    display: block;
-    height: 100%;
-    transform: scaleX(0);
-    transform-origin: left center;
-    background: linear-gradient(90deg, #ff7a4d, var(--sb-blue));
-  }
-
-  .sb-term:global(.is-playing) .sb-term__progress span {
-    animation: sb-progress var(--slide-ms) linear;
-  }
-
-  .sb-term:global(.is-held) .sb-term__progress span {
-    animation-play-state: paused;
-  }
-
-  @keyframes sb-grid-drift {
-    to {
-      background-position: 56px 56px;
-    }
-  }
-
-  @keyframes sb-brand-settle {
-    from {
-      opacity: 0;
-      transform: scale(0.96);
-    }
-  }
-
-  @keyframes sb-preview-in {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem) scale(0.98);
-    }
-  }
-
-  @keyframes sb-line-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.35rem);
-    }
-  }
-
-  @keyframes sb-term-glow {
-    to {
-      box-shadow:
-        inset 0 1px rgb(255 255 255 / 0.06),
-        0 36px 80px -26px rgb(241 81 27 / 0.32);
-    }
-  }
-
-  @keyframes sb-progress {
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  @keyframes sb-blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  @media (min-width: 60rem) {
-    .sb-hero__stage {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
-      gap: 2.25rem;
-      padding-block: 2.75rem 3rem;
-    }
-
-    .sb-hero__preview {
-      width: 100%;
-    }
-
-    .sb-term__viewport {
-      min-height: 18rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sb-hero *,
-    .sb-hero__plane {
-      animation: none !important;
-    }
-  }
+	@media (prefers-reduced-motion: reduce) {
+		.sb-hero *,
+		.sb-hero__plane {
+			animation: none !important;
+		}
+	}
 </style>
